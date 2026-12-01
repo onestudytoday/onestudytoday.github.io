@@ -1,6 +1,6 @@
 {
   "id": "2026-08-31-psych-40986b53",
-  "niche": "wildcard",
+  "niche": "psych",
   "study": {
     "key": "40986b53ec056386",
     "title": "Disturbed Spatial Learning and Hippocampal Molecular and Histological Alterations in Middle-Aged Rats with a History of Polycystic Ovary Syndrome",
@@ -65,7 +65,7 @@
   "vet": {
     "key": "40986b53ec056386",
     "verdict": "HOLD",
-    "score": 50,
+    "score": 46,
     "flags": [
       {
         "code": "NON_HUMAN",
@@ -99,9 +99,7 @@
     "draft_rules": [
       "Subjects were rats, NOT humans. The cover slide must not imply a human result. Name the species explicitly by slide 2."
     ],
-    "notes": [
-      "Open access - readers can actually read the full paper."
-    ]
+    "notes": []
   },
   "qa": {
     "format": "reversal",
@@ -153,14 +151,17 @@
     "query": "problem",
     "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-08-31-psych-40986b53/bg/cover.jpg"
   },
-  "reel": {
-    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-08-31-psych-40986b53/reel.mp4",
-    "duration": 19.2,
-    "bytes": 4255244
-  },
   "reel_status": {
-    "built": true,
-    "duration": 19.2,
-    "bytes": 4255244
-  }
+    "built": false,
+    "reason": "removed on re-render, rebuild failed (ReelError)"
+  },
+  "reniche": [
+    {
+      "from": "wildcard",
+      "to": "psych",
+      "at": "2026-12-01T23:22:47Z",
+      "carried_caveats": []
+    }
+  ],
+  "render_seq": 1
 }
