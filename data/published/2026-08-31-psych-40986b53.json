@@ -128,7 +128,7 @@
     "unverified_numbers": [],
     "publishable": false
   },
-  "status": "approved",
+  "status": "published",
   "source": {
     "abstract": "Background Studies have reported inconsistent findings regarding the potential effects of polycystic ovary syndrome (PCOS) on neurocognitive function. Objectives This study aimed to investigate whether cognitive function, particularly spatial learning and memory, and hippocampal tissue are impaired in middle-aged rats with a history of PCOS. Methods Spatial learning and memory, hippocampal histopathology, and the expression of genes including beta-secretase 1 (bace1), microtubule-associated protein tau (mapt), amyloid-beta precursor protein (app), nestin (nes), and doublecortin (dcx) in hippocampal tissue were compared between middle-aged PCOS rats and controls (n = 7/group). Results During training (learning), middle-aged PCOS rats had significantly higher mean latency (22.04 (1.86, 42.22); P = 0.03) and duration (5.62 (1.41, 9.84); P = 0.009) than controls. However, memory performance did not differ significantly between PCOS rats and controls. PCOS rats had a significantly higher number of damaged neurons in the CA1 (24.25 \u00b1 2.68 vs. 9.50 \u00b1 0.64), CA2 (20.75 \u00b1 1.03 vs. 8.25 \u00b1 1.10), CA3 (20.50 \u00b1 1.65 vs. 8.50 \u00b1 1.04), and DG (28.25 \u00b1 1.88 vs. 13.00 \u00b1 1.29) regions of the hippocampus than controls (P Conclusions A history of PCOS during reproductive age may increase the risk of cognitive dysfunction, particularly impaired spatial learning, as well as hippocampal damage later in life.",
     "source": "europepmc",
@@ -166,5 +166,19 @@
   "render_seq": 1,
   "review": {
     "forced": true
+  },
+  "published": {
+    "media_id": "18028235060869317",
+    "kind": "CAROUSEL",
+    "at": "2026-12-02T22:54:27Z"
+  },
+  "crosspost": {
+    "at": "2026-12-02T22:54:27Z",
+    "posted": [],
+    "skipped": [
+      "bluesky",
+      "threads"
+    ],
+    "failed": {}
   }
 }
