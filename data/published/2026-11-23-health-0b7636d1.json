@@ -166,7 +166,7 @@
     "unverified_numbers": [],
     "publishable": false
   },
-  "status": "approved",
+  "status": "published",
   "source": {
     "abstract": "Objective This study aimed to evaluate whether treatment of critical hypertension within 30 min, compared to treatment greater than or equal to 30 min, is associated with lower severe maternal morbidity (SMM). Study design This retrospective cohort study analyzed pregnant patients with singleton gestations \u226520 weeks with critical hypertension [defined as persistent HTN with 2 consecutive SBP \u2265160 or DBP \u2265110 mm HG at least 15 min apart], who delivered between January 2021 and December 2022 at a single tertiary care center. Time to treatment was measured from the confirmatory second blood pressure reading to the time of antihypertensive administration. The study compared Group A (treatment time p Results Out of 370 patients screened, 271 met inclusion criteria (214 in Group A and 57 in Group B). Median time to treatment was 11 min (IQR 6-17) in Group A and 47 min (IQR 38-194) in Group B. Compared with Group B, patients in Group A were younger and had higher admission systolic and diastolic blood pressures. SMM occurred in 27 (12.6%) patients in Group A and 11 (19.3%) in Group B (unadjusted odds ratio [OR] for Group B vs. Group A 1.66, 95% confidence interval [CI] 0.77-3.58; adjusted OR 1.77, 95% CI 0.80-3.91). SNM occurred in 56 (26.2%) and 14 (24.6%) patients, respectively (unadjusted OR 0.92, 95% CI 0.47-1.81). Results were consistent across sensitivity analyses, and no secondary outcome differed significantly between groups. Conclusion In this single-center retrospective cohort, we did not detect a statistically significant difference in SMM between patients treated within 30 min and those treated later. The confidence intervals were wide and do not exclude a clinically important benefit of earlier treatment, and these findings should not be interpreted as evidence of equivalence. Treatment of acute-onset severe hypertension as soon as reasonably possible should remain the standard, and adequately powered prospective studies, including randomized trials, are needed to define the optimal treatment interval.",
     "source": "europepmc",
@@ -194,5 +194,19 @@
   },
   "review": {
     "forced": true
+  },
+  "published": {
+    "media_id": "18118369922149749",
+    "kind": "CAROUSEL",
+    "at": "2026-12-05T00:26:40Z"
+  },
+  "crosspost": {
+    "at": "2026-12-05T00:26:40Z",
+    "posted": [],
+    "skipped": [
+      "bluesky",
+      "threads"
+    ],
+    "failed": {}
   }
 }
