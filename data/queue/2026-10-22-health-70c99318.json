@@ -1,6 +1,6 @@
 {
   "id": "2026-10-22-health-70c99318",
-  "niche": "health",
+  "niche": "nature",
   "study": {
     "key": "70c99318a3baa0cb",
     "title": "Effects of xylooligosaccharide supplementation on methane emissions, rumen microbiome, and serum metabolome in lactating Jersey cows",
@@ -64,7 +64,7 @@
   "vet": {
     "key": "70c99318a3baa0cb",
     "verdict": "PASS",
-    "score": 54,
+    "score": 50,
     "flags": [
       {
         "code": "UNLISTED_JOURNAL",
@@ -83,9 +83,7 @@
     "required_caveats": [],
     "required_badges": [],
     "draft_rules": [],
-    "notes": [
-      "Open access - readers can actually read the full paper."
-    ]
+    "notes": []
   },
   "qa": {
     "format": "explainer",
@@ -144,5 +142,14 @@
   "reel_status": {
     "built": false,
     "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'health'"
-  }
+  },
+  "reniche": [
+    {
+      "from": "health",
+      "to": "nature",
+      "at": "2026-12-08T01:06:42Z",
+      "carried_caveats": []
+    }
+  ],
+  "render_seq": 1
 }
