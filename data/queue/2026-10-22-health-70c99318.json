@@ -116,7 +116,7 @@
     "unverified_numbers": [],
     "publishable": true
   },
-  "status": "needs_review",
+  "status": "approved",
   "source": {
     "abstract": "Xylooligosaccharides (XOS) are recognized as effective prebiotics that can mitigate methane (CH 4 ) emissions. However, the specific relationship between the effects of XOS on CH 4 emissions and alterations in the ruminal microbiota and their metabolites remains unclear. To investigate the relationship between XOS and CH 4 emissions, 48 Jersey cows were randomly divided into two groups: the XOS group (group T) and the control group (group C). Group T received 25 g/d of XOS, while group C received 0 g/d of XOS added to the basal diet. Three randomly selected cows from each group, exhibiting consistent milk production and lactation stage, were analyzed for CH 4 emissions detection, 16S rRNA sequencing, and untargeted metabolomics analysis. The addition of XOS significantly reduced CH 4 emissions and increased both the number of observed species and the abundance-based coverage estimator (ACE) index of ruminal microbiota compared to group C. Sixteen differential metabolites were identified between the two groups; these differential metabolites were correlated with microbiota, including Chloroflexi , Acidobacteriota , and Succiniclasticum. The study suggests that XOS may regulate ruminant CH 4 emissions by influencing the microbiota, thereby providing a rationale for CH 4 control.",
     "source": "europepmc",
@@ -151,5 +151,8 @@
       "carried_caveats": []
     }
   ],
-  "render_seq": 1
+  "render_seq": 1,
+  "review": {
+    "forced": true
+  }
 }
