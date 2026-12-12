@@ -9,11 +9,30 @@ name: Keep the Instagram token alive
 
 on:
   schedule:
-    - cron: "0 12 * * 0"        # Sundays 12:00 UTC (07:00 America/Chicago)
-  workflow_dispatch:            # and any time you click "Run workflow"
+    # Sundays 12:00 UTC (07:00 America/Chicago), and MIDWEEK on Wednesdays.
+    #
+    # One run a week was enough in theory - a 60-day token and a 20-day
+    # threshold leaves eight chances - and in practice it was eight chances
+    # that all went the same way, because whatever stopped the first one
+    # stopped every one after it. Weekly also means a failure has seven days
+    # to go unnoticed. Twice a week halves that for one extra minute of CI,
+    # and `ensure` is idempotent: a healthy token is one API call and a
+    # "healthy, no action" line.
+    - cron: "0 12 * * 0"
+    - cron: "0 12 * * 3"
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: >-
+          Re-authorise from a dead token. Put the short-lived token from the
+          Graph API Explorer in the IG_BOOTSTRAP_TOKEN secret FIRST, then tick
+          this. Never paste the token into this box - dispatch inputs are
+          visible on the run page and this repo is public.
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
   # Required by the "Shout if it failed" step below. A permissions: block
   # REPLACES the defaults outright - every scope not listed here is set to
   # none - so with contents:read alone the GITHUB_TOKEN that
@@ -39,6 +58,43 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # THE SECOND CREDENTIAL, which nothing used to watch.
+      #
+      # The refresh writes the new Instagram token into a repository secret,
+      # and that write is authenticated with GH_PAT. An expired PAT turns
+      # this whole job into a no-op whose first symptom is the Instagram
+      # token dying weeks later, looking like an unrelated problem. GitHub
+      # returns the PAT's own expiry in a response header, so asking costs
+      # one request.
+      #
+      # continue-on-error: a PAT that is merely NEAR expiry must not fail the
+      # run, because a failed run is how the actual refresh below gets
+      # skipped. It is here to be read, and to turn the step orange.
+      - name: How long does GH_PAT itself have left
+        continue-on-error: true
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+        run: python src/auth.py pat
+
+      # Re-authorising after the token has actually died. Only on a manual
+      # run with the box ticked, and the short-lived token comes from a
+      # SECRET, never from a dispatch input - see bootstrap()'s docstring.
+      - name: Re-authorise from the bootstrap token
+        if: inputs.bootstrap
+        env:
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          IG_BOOTSTRAP_TOKEN: ${{ secrets.IG_BOOTSTRAP_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python src/auth.py bootstrap
+
       - name: Report current token status
         env:
           META_APP_ID: ${{ secrets.META_APP_ID }}
@@ -48,6 +104,7 @@ jobs:
         run: python src/auth.py status
 
       - name: Refresh if the token is inside the 20-day window
+        if: ${{ !inputs.bootstrap }}
         env:
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
@@ -56,6 +113,35 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python src/auth.py ensure
+
+      # COMMIT THE ROTATION DATE.
+      #
+      # data/token_state.json is the only durable answer to "when did this
+      # last rotate?" - token_history.jsonl is gitignored and the runner is
+      # destroyed. daily-draft.yml reads this file and puts the answer on
+      # every review card, which is how a refresh that stops happening gets
+      # noticed in a week rather than on day sixty.
+      - name: Record that it rotated
+        if: always()
+        run: |
+          git config user.name  "onestudytoday-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/token_state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing to record"
+            exit 0
+          fi
+          git commit -m "token: rotated $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          pushed=""
+          for attempt in 1 2 3; do
+            if git push; then pushed=yes; break; fi
+            git pull --rebase origin "$GITHUB_REF_NAME" || true
+            sleep $(( attempt * 3 ))
+          done
+          if [ -z "$pushed" ]; then
+            echo "::error::rotated, but the date could not be recorded."
+            exit 1
+          fi
 
       - name: Shout if it failed
         if: failure()
