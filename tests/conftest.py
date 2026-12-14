@@ -60,3 +60,27 @@ def allow_network():
     socket.socket = _real_socket
     socket.create_connection = _real_create_connection
     yield
+
+
+# ---------------------------------------------------------------------------
+# NO TEST MAY WRITE data/token_state.json INTO THE WORKING TREE.
+#
+# ensure() records the rotation date there, and three tests drive ensure()
+# with a mocked Meta. Without this they leave a real-looking file in data/
+# with today's date on it - which is the file the review card reads to say
+# "last refreshed N days ago". A test run would quietly tell the card the
+# token had just rotated when nothing had, and committing it would make that
+# lie durable. The one thing this file exists to report is the one thing a
+# stray write would falsify.
+# ---------------------------------------------------------------------------
+import pytest as _pytest
+
+
+@_pytest.fixture(autouse=True)
+def _never_touch_the_real_token_state(tmp_path, monkeypatch):
+    try:
+        import auth
+    except Exception:
+        return
+    monkeypatch.setattr(auth, "STATE_PATH", tmp_path / "token_state.json",
+                        raising=False)
