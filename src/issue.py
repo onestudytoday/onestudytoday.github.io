@@ -132,6 +132,33 @@ def _revision_line(post: Dict[str, Any]) -> str:
     return f"**{len(history)}** - latest: _{asked}_"
 
 
+def _token_line() -> str:
+    """The Instagram token's health, on the card you read every morning.
+
+    THIS EXISTS BECAUSE A WATCHDOG THAT FAILS SILENTLY IS NOT A WATCHDOG.
+    The weekly refresh job is the only thing that was watching the token, and
+    its alert is wired to `if: failure()` - so it can report a bad refresh
+    but it cannot report NOT RUNNING. The token minted on 7 Oct ran the full
+    sixty days without rotating once and died mid-week; from outside, those
+    eight silent Sundays looked exactly like eight healthy ones.
+
+    A daily post card is the one surface on this account that is actually
+    looked at. So the token reports here, every weekday, whether or not the
+    weekly job is alive - and it reports the LAST ROTATION DATE as well as
+    the expiry, because "this token is fine" and "this token is fine and
+    nothing is renewing it" are different sentences and only the second one
+    predicts the outage.
+
+    Never allowed to raise. A card that fails to build over a status line
+    would cost the review, which is worth more than the warning.
+    """
+    try:
+        from auth import health_line
+        return _defang(health_line())
+    except Exception as e:
+        return f"could not be checked ({type(e).__name__})"
+
+
 def build(post: Dict[str, Any], image_base: str) -> str:
     st = post["study"]
     vet = post.get("vet", {}) or {}
@@ -204,6 +231,7 @@ design: `{vet.get('design')}` · subjects: `{vet.get('subjects')}` · n: `{vet.g
 | revisions | {_revision_line(post)} |
 | why this study | {_traction_line(post)} |
 | clipping | {_clipping_line(post)} |
+| instagram token | {_token_line()} |
 
 <details><summary>Full caption</summary>
 
