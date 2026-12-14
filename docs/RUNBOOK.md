@@ -598,21 +598,64 @@ have no trailing slash.
 An issue is opened automatically. Usually the `GH_PAT` expired. Make a new one
 (step 1.4) and update the secret.
 
+### The token lapsed even though the weekly job exists
+
+That happened once, between 7 October and 6 December: the token ran its full
+sixty days without rotating and died mid-week. Nothing reported it, because
+nothing could.
+
+The weekly refresh was the only thing watching the token, and its alert is
+wired to `if: failure()` — which can report a bad refresh, but cannot report
+**not running at all**. And the only record a refresh had ever happened was
+`data/token_history.jsonl`, which is gitignored and lives on a runner that is
+destroyed at the end of the job. From outside, eight silent Sundays looked
+exactly like eight healthy ones.
+
+Three things changed:
+
+- **`data/token_state.json`** is committed and holds the last rotation date.
+- **Every review card** now carries an `instagram token` row showing the
+  token's state *and* how long ago it last rotated. "Valid, 41 days left;
+  last refreshed 38 days ago" is the sentence that predicts the outage, and
+  it is on a page you read every morning.
+- **The refresh runs twice a week** (Sunday and Wednesday) and reports
+  `GH_PAT`'s own expiry, which is the dependency that nothing used to watch.
+
+If the card says *"no refresh has ever been recorded"* or *"last refreshed N
+days ago, which is overdue"*, the weekly job is not doing its job — open
+Actions and look at **Keep the Instagram token alive** before the number gets
+near sixty.
+
 ### Re-authorising from scratch
 If the token is genuinely dead, no script can save it — Meta requires a human
 to re-consent.
+
+**You never need a computer for this.** Steps 1–4 are a browser, and step 5
+is the Actions tab.
 
 1. <https://developers.facebook.com/tools/explorer/>
 2. Pick your app, then **User Token**
 3. Add permissions: `instagram_basic`, `instagram_content_publish`,
    `pages_show_list`, `pages_read_engagement`, `business_management`
-4. **Generate Access Token**, approve the dialog
-5. Copy the short-lived token, then run:
-   ```bash
-   python src/auth.py refresh
-   ```
-   with `IG_ACCESS_TOKEN` temporarily set to that short token. It exchanges it
-   for a fresh 60-day one and writes it back to your secrets.
+4. **Generate Access Token**, approve the dialog. Copy the token it gives
+   you — it is short-lived, so finish the rest within the hour.
+5. Repo → **Settings → Secrets and variables → Actions → New repository
+   secret**. Name it exactly `IG_BOOTSTRAP_TOKEN`, paste the token, save.
+6. **Actions → Keep the Instagram token alive → Run workflow**, tick
+   **bootstrap**, run it. It exchanges the short token for a 60-day one,
+   proves it reaches your account, and writes it into `IG_ACCESS_TOKEN`.
+7. Delete the `IG_BOOTSTRAP_TOKEN` secret. It has been used.
+
+> **Why a secret rather than a box to paste into.** A `workflow_dispatch`
+> input is shown on the run page, and this repository is public. An hour is
+> plenty of time for anyone reading it to exchange your short-lived token for
+> sixty days of their own. Secrets are not logged; inputs are.
+
+> **If step 6 fails saying it could not write the secret back,** the problem
+> is `GH_PAT`, not Instagram. Run **Actions → Keep the Instagram token alive**
+> normally first and read the *How long does GH_PAT itself have left* step.
+> A PAT that has expired silently stops every refresh — it is the most likely
+> reason a token lapses despite the weekly job existing.
 
 ### Instagram rejected the image
 The Graph API wants JPEG, under 8 MB, aspect ratio between 4:5 and 1.91:1.
