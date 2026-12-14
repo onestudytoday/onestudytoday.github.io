@@ -76,6 +76,25 @@ from PIL import Image
 from config import DOCS, PUBLISHED, QUEUE, ROOT
 
 # --- Reel geometry -----------------------------------------------------------
+# THE COLOUR RANGE, which is what "pix_fmt is yuvj420p" was really about.
+#
+# Our slides are JPEGs, and JPEG is FULL range. ffmpeg carries that through:
+# the stream comes out tagged pc (full) and ffprobe names the combination
+# yuvj420p. `-pix_fmt yuv420p` alone converts the pixel format and leaves the
+# RANGE untouched, and whether that is enough to make ffprobe say yuv420p
+# turns out to depend on the ffmpeg build - it was enough on 6.1, and was not
+# on the newer ffmpeg that ubuntu-latest moved to, which is why five reel
+# tests went red in CI while passing on every machine that had an older one.
+#
+# Fixing it in the FILTER GRAPH rather than with an output flag is the
+# difference between asking the encoder for an outcome and specifying it:
+# scale converts full to limited explicitly, format pins the pixel format,
+# and -color_range tv labels the result so nothing downstream re-reads it as
+# full. Meta's spec asks for yuv420p and rejects what it cannot read with a
+# bare `status_code: ERROR`, hours later, in another workflow run.
+PIX_FILTER = "scale=in_range=full:out_range=tv,format=yuv420p"
+COLOR_ARGS = ["-color_range", "tv"]
+
 W, H = 1080, 1920
 FPS = 30
 
@@ -273,8 +292,21 @@ def verify(path: Path) -> Dict[str, Any]:
     if size > MAX_BYTES:
         raise ReelError(f"{path.name} is {size / 1e6:.0f} MB; the maximum is 300 MB.")
     if video.get("pix_fmt") != "yuv420p":
-        raise ReelError(f"{path.name} pix_fmt is {video.get('pix_fmt')}, expected "
-                        f"yuv420p - other formats are rejected or silently mangled.")
+        raise ReelError(
+            f"{path.name} pix_fmt is {video.get('pix_fmt')}, expected yuv420p "
+            f"- other formats are rejected or silently mangled. A 'yuvj' "
+            f"prefix means full RANGE rather than a different pixel format: "
+            f"the slides are JPEGs, JPEG is full range, and the encode has to "
+            f"convert it explicitly. See PIX_FILTER.")
+    # Checked separately, because the two can disagree: a stream can report
+    # yuv420p and still be tagged full range, and whether ffprobe then folds
+    # that back into the name "yuvj420p" depends on the build. Asserting the
+    # range directly is the version-independent question.
+    if str(video.get("color_range") or "").lower() == "pc":
+        raise ReelError(
+            f"{path.name} is tagged full colour range (pc). Meta expects "
+            f"limited (tv); full range is how JPEG source leaks through. "
+            f"See PIX_FILTER.")
     if video.get("codec_name") not in ("h264", "hevc"):
         raise ReelError(f"{path.name} video codec is {video.get('codec_name')}, "
                         f"expected h264 or hevc.")
@@ -285,6 +317,7 @@ def verify(path: Path) -> Dict[str, Any]:
     return {"duration": round(duration, 2), "bytes": size,
             "width": video.get("width"), "height": video.get("height"),
             "fps": video.get("r_frame_rate"), "pix_fmt": video.get("pix_fmt"),
+            "color_range": video.get("color_range"),
             "vcodec": video.get("codec_name"), "acodec": audio.get("codec_name")}
 
 
@@ -329,8 +362,11 @@ def encode(frames_dir: Path, dest: Path, fps: int = FPS,
         # would otherwise leave four seconds of silence, which reads as the
         # video having broken.
         *audio_in,
+        # See PIX_FILTER. The frames are already 1080x1920, so the scale is a
+        # no-op on size and is here purely to pin the range and the format.
+        "-vf", PIX_FILTER,
         "-c:v", "libx264", "-profile:v", "high", "-preset", "medium",
-        "-pix_fmt", "yuv420p", "-r", str(fps),
+        *COLOR_ARGS, "-pix_fmt", "yuv420p", "-r", str(fps),
         # Closed GOP, keyframe every second. Meta's spec asks for closed GOP
         # explicitly and open GOP is libx264's default in some builds.
         "-g", str(fps * 2), "-keyint_min", str(fps), "-sc_threshold", "0",
@@ -511,7 +547,7 @@ def normalise_clip(src: Path, dest: Path, seconds: float = 15.0,
     r, g, b = _hex_rgb(bg)
     vf = (f"scale={W}:{H}:force_original_aspect_ratio=decrease,"
           f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x{r:02x}{g:02x}{b:02x},"
-          f"setsar=1,fps={FPS}")
+          f"setsar=1,fps={FPS},{PIX_FILTER}")
     audio_in = (["-stream_loop", "-1", "-i", str(audio)] if audio else
                 ["-f", "lavfi", "-i",
                  f"anullsrc=channel_layout=stereo:sample_rate={AUDIO_RATE}"])
@@ -520,7 +556,7 @@ def normalise_clip(src: Path, dest: Path, seconds: float = 15.0,
            "-map", "0:v:0", "-map", "1:a:0",
            "-t", f"{seconds:g}", "-vf", vf,
            "-c:v", "libx264", "-profile:v", "high", "-preset", "medium",
-           "-pix_fmt", "yuv420p", "-r", str(FPS),
+           *COLOR_ARGS, "-pix_fmt", "yuv420p", "-r", str(FPS),
            "-g", str(FPS * 2), "-keyint_min", str(FPS), "-sc_threshold", "0",
            "-flags", "+cgop",
            "-crf", VIDEO_CRF, "-maxrate", VIDEO_MAXRATE, "-bufsize", VIDEO_BUFSIZE,
