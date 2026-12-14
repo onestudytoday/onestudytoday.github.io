@@ -259,10 +259,60 @@ jobs:
           script: |
             const fs = require("fs");
             const log = fs.existsSync("run.log") ? fs.readFileSync("run.log", "utf8") : "";
+            // SAY WHICH STEP GAVE UP, IN THE FIRST LINE.
+            //
+            // The log has carried a full per-step funnel since 14 Oct, but it
+            // is six thousand characters down a collapsed block, and the
+            // title has said the same nine words every time. Three separate
+            // outages were diagnosed by someone scrolling that log by hand.
+            // The counts are already printed; this just reads them back out
+            // and puts the answer where the answer belongs.
+            const pick = (re) => { const m = log.match(re); return m ? m : null; };
+            const fetched  = pick(/fetched (\d+) record/);
+            const ledger   = pick(/already in the ledger: \d+ -> (\d+)/);
+            const offtopic = pick(/off-topic for '[^']*': \d+ -> (\d+)/);
+            const drafted  = (log.match(/DRAFTING/g) || []).length;
+            const failed   = (log.match(/! drafting failed/g) || []).length;
+            const rejected = (log.match(/REJECTED/g) || []).length;
+
+            let why;
+            if (!fetched || fetched[1] === "0") {
+              why = "**The sources returned nothing.** Not a vetting problem - "
+                  + "the search itself came back empty. Check the funnel below "
+                  + "for an API error.";
+            } else if (drafted > 0 && failed >= drafted) {
+              why = `**All ${drafted} candidate(s) reached drafting and every `
+                  + `one failed there** - so this is the model or the copy `
+                  + `checks, not sourcing. The reason is on the \`! drafting `
+                  + `failed\` lines below.`;
+            } else if (rejected > 0 && drafted === 0) {
+              why = `**${rejected} candidate(s) were found and the vetting `
+                  + `engine rejected all of them.** The hard flags are below.`;
+            // The ledger is tested BEFORE the topic filter. When the ledger
+            // leaves nothing, the topic filter prints "0 -> 0" as well, and
+            // reading that as "none was on topic" sends you to rewrite a
+            // query that was working fine.
+            } else if (ledger && ledger[1] === "0") {
+              why = `**Everything found had already been drafted before.** `
+                  + "Approve or kill what is waiting in the queue - each "
+                  + "undecided draft holds its study out of circulation.";
+            } else if (offtopic && offtopic[1] === "0") {
+              why = `**${fetched[1]} record(s) came back and none was on topic.** `
+                  + "The niche query in `config/niches.yaml` is fishing in the "
+                  + "wrong pond - widening the window will not help.";
+            } else {
+              why = "**Nothing survived the funnel.** The per-step counts are "
+                  + "below; the first line where the count drops to 0 is the "
+                  + "step to look at.";
+            }
+
             await github.rest.issues.create({
               owner: context.repo.owner, repo: context.repo.repo,
-              title: `No post today — nothing cleared vetting`,
-              body: "Every candidate was rejected or the sources returned nothing.\n\n"
+              title: `No post today — ${
+                (drafted > 0 && failed >= drafted) ? "every draft failed"
+                : (!fetched || fetched[1] === "0") ? "the sources returned nothing"
+                : "nothing cleared vetting"}`,
+              body: why + "\n\n"
                   + "```\n" + log.slice(-6000) + "\n```\n\n"
                   + "Re-run with a wider window: Actions → Draft today's post → "
                   + "Run workflow → days = 21.",
