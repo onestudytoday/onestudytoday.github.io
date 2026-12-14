@@ -443,3 +443,103 @@ def test_the_log_names_the_journals_it_threw_out(monkeypatch, capsys):
              for c in "abc"]
     _, log = _run_funnel(monkeypatch, capsys, cands)
     assert "Bioactive Materials x3" in log
+
+
+# ---------------------------------------------------------------------------
+# THE NO-POST ISSUE HAS TO NAME THE STEP THAT GAVE UP
+#
+# The log has carried a per-step funnel since 14 Oct, but it sits six thousand
+# characters down a collapsed block and the issue title said the same nine
+# words - "nothing cleared vetting" - whatever had actually happened. Three
+# separate outages were then diagnosed by reading that log by hand, twice by
+# someone who had to be sent a screenshot of it first.
+#
+# The counts are already printed. This only reads them back and puts the
+# answer in the first line, where it decides what you do next: an empty
+# search and a filter that ate everything have opposite fixes.
+# ---------------------------------------------------------------------------
+import json as _json                                          # noqa: E402
+import shutil as _shutil                                      # noqa: E402
+import subprocess as _sp                                      # noqa: E402
+
+import yaml as _y                                             # noqa: E402
+
+_WF = ROOT / ".github" / "workflows" / "daily-draft.yml"
+_needs_node = pytest.mark.skipif(_shutil.which("node") is None,
+                                 reason="node is not installed")
+
+
+def _classify(log: str):
+    """Run the real classifier out of the workflow against a real log."""
+    d = _y.safe_load(_WF.read_text())
+    step = [s for s in d["jobs"]["draft"]["steps"]
+            if s.get("name", "").startswith("Report when nothing")][0]
+    src = step["with"]["script"]
+    body = ("const pick =" + src.split("const pick =", 1)[1]
+            .split("await github.rest.issues.create", 1)[0])
+    js = (f"const log={_json.dumps(log)};{body}"
+          "console.log(JSON.stringify({why, drafted, failed}));")
+    r = _sp.run(["node", "-e", js], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    return _json.loads(r.stdout)
+
+
+@_needs_node
+def test_an_empty_search_is_not_reported_as_a_vetting_problem():
+    out = _classify("Sourcing candidates for nature...\n  fetched 0 record(s)\n")
+    assert "sources returned nothing" in out["why"]
+    # and it says so in as many words, because the issue is TITLED "nothing
+    # cleared vetting" and that title has sent the diagnosis the wrong way
+    # twice.
+    assert "Not a vetting problem" in out["why"]
+
+
+@_needs_node
+def test_every_draft_failing_points_at_the_model_not_at_sourcing():
+    """The case that cost two weeks: a green run, sixteen minutes of work and
+    no post, because every candidate reached drafting and died there."""
+    log = ("  fetched 60 record(s)\n"
+           "  off-topic for 'nature': 38 -> 31 (7 dropped)\n"
+           "  PASS 60/100  DRAFTING  A study\n"
+           "           ! drafting failed: overloaded_error\n"
+           "  PASS 61/100  DRAFTING  Another study\n"
+           "           ! drafting failed: overloaded_error\n")
+    out = _classify(log)
+    assert out["drafted"] == 2 and out["failed"] == 2
+    assert "failed there" in out["why"]
+    assert "not sourcing" in out["why"]
+
+
+@_needs_node
+def test_a_drained_pool_is_not_blamed_on_the_topic_filter():
+    """When the ledger leaves nothing, the topic filter also prints 0 -> 0.
+    Reading that as 'none was on topic' sends you off to rewrite a query
+    that was working perfectly."""
+    log = ("  fetched 60 record(s)\n"
+           "  already in the ledger: 60 -> 0 (60 dropped - 6 posted, 3 killed,"
+           " 51 awaiting your review)\n"
+           "  off-topic for 'nature': 0 -> 0\n")
+    out = _classify(log)
+    assert "already been drafted" in out["why"]
+    assert "on topic" not in out["why"]
+
+
+@_needs_node
+def test_a_genuinely_off_topic_catch_still_says_so():
+    log = ("  fetched 51 record(s)\n"
+           "  off-topic for 'nature': 51 -> 0 (51 dropped)\n")
+    out = _classify(log)
+    assert "none was on topic" in out["why"]
+    assert "niches.yaml" in out["why"]
+
+
+@_needs_node
+def test_vetting_rejecting_everything_says_vetting():
+    out = _classify("  fetched 60 record(s)\n  REJECTED a\n  REJECTED b\n")
+    assert "vetting engine rejected" in out["why"]
+
+
+def test_the_issue_title_is_not_always_the_same_nine_words():
+    src = _WF.read_text()
+    assert "every draft failed" in src
+    assert "the sources returned nothing" in src
