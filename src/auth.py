@@ -366,52 +366,60 @@ def rotation_age_days() -> Optional[float]:
 
 
 def health_line() -> str:
-    """One sentence on the token, safe to print anywhere and never raises.
+    """One sentence on the token, from DISK ONLY. Never calls Meta.
 
-    Written for the review card, so it has to survive every kind of bad day:
-    no credentials in this job, no network, no state file yet. A health
-    check that can take down the thing it is reporting on is worse than no
-    health check.
+    OFFLINE BY CONSTRUCTION, and that is the point rather than an
+    optimisation. The first version of this called inspect(), which makes a
+    live HTTPS request to graph.instagram.com. It is called by issue.py while
+    building the review card, and the card is built by the daily draft, by
+    every revise, reimage, reniche and document edit, and by a handful of
+    tests - ci.yml supplies dummy Meta credentials, so in CI this was firing
+    real requests at Meta with a junk token on every push.
 
-    TWO THINGS MAKE THAT TRUE, and the second one is a trap this repository
-    has now fallen into five times.
+    A status line is not worth a network call on that many paths. It is
+    certainly not worth one on a path whose job is to render a page.
 
-    1. The ROTATION DATE is read from a committed file and needs no
-       credentials and no network. That is the half of the answer that
-       predicts the outage ("nothing is renewing this"), so it is the half
-       that must never depend on anything.
+    Everything needed is already in data/token_state.json, written by the
+    refresh job that DID talk to Meta:
 
-    2. The live check is wrapped in `except BaseException`, not `except
-       Exception`. settings() signals a missing credential with SystemExit,
-       which derives from BaseException and sails straight through an
-       `except Exception`. The review card is rendered by steps that are
-       deliberately given dummy Meta credentials, or none - so the first
-       version of this function took the card down in exactly the jobs it
-       was written to be safe in. Narrow it back and the tests in
-       test_revise.py and test_copy.py will say so.
+      * the expiry it was given at rotation time - a date, which does not
+        need re-asking to still be true a week later; and
+      * when that rotation happened, which is the half that predicts the
+        outage ("nothing is renewing this") and the half that could never
+        have come from a live check anyway.
+
+    Never raises, and never reads settings(): a card that fails to build over
+    a status line costs the review, which is worth more than the warning.
     """
-    state = ""
-    try:
-        info = inspect()
-        left = ("expiry not reported by the API"
-                if not info.expiry_known
-                else "never expires" if info.never_expires
-                else f"{info.days_left:.0f} days left")
-        state = f"valid, {left}" if info.valid else "**NOT VALID**"
-    except BaseException as e:                     # SystemExit included
-        state = f"not checked here ({type(e).__name__})"
+    state = read_state()
 
-    # Never through settings(): this has to work with no credentials at all.
+    exp = state.get("expires_at")
+    if not state:
+        tok = "no token state recorded yet"
+    elif not state.get("expiry_known") or exp in (None, 0):
+        tok = ("expiry not reported by the API, so it is renewed on a "
+               "schedule rather than on a deadline")
+    else:
+        try:
+            days = (float(exp) - time.time()) / 86400.0
+            tok = (f"{days:.0f} days left" if days > 0
+                   else f"**EXPIRED {abs(days):.0f} days ago**")
+        except (TypeError, ValueError):
+            tok = "expiry recorded but unreadable"
+
     age = rotation_age_days()
     if age is None:
         rot = ("no refresh has ever been recorded - if this persists, the "
-               "weekly job is not running")
+               "refresh job is not running")
     elif age > STALE_ROTATION_DAYS:
-        rot = (f"last refreshed {age:.0f} days ago, which is overdue "
-               f"(the job runs weekly)")
+        rot = (f"last refreshed {age:.0f} days ago, which is OVERDUE - the "
+               f"job runs twice a week, so something is wrong with it")
     else:
         rot = f"last refreshed {age:.0f} days ago"
-    return f"{state}; {rot}"
+
+    if not state.get("written_to_secret", True):
+        rot += "; the last refresh could NOT be written back to the secret"
+    return f"{tok}; {rot}"
 
 
 def _put_github_secret(repo: str, pat: str, name: str, value: str) -> None:
