@@ -299,6 +299,121 @@ def persist(new_token: str) -> Dict[str, bool]:
     return result
 
 
+# ---------------------------------------------------------------------------
+# THE ROTATION RECORD, and why it is committed
+#
+# Until now the only trace a refresh ever happened was data/token_history.jsonl
+# - which .gitignore excludes, and which lives on a runner that is destroyed
+# at the end of the job. So there was no way, from anywhere, to answer "when
+# did this token last rotate?".
+#
+# That is the hole the account fell through. The token minted on 7 Oct expired
+# on 6 Dec, a clean sixty days, having never once been refreshed. Eight weekly
+# runs should have touched it. Whatever happened to them - not running,
+# failing, or failing to write back - the symptom was identical from outside:
+# nothing. Silence from a watchdog is indistinguishable from good health, and
+# a watchdog that can fail silently is not a watchdog.
+#
+# So the date is written into the repository, where it survives the runner and
+# can be read by any other job. daily-draft.yml reads it every weekday and
+# says so on the review card, which is the one thing that actually gets looked
+# at daily. A refresh that stops happening is now visible within a week
+# instead of on about day sixty.
+# ---------------------------------------------------------------------------
+STATE_PATH = ROOT / "data" / "token_state.json"
+
+# A rotation older than this means the weekly job is not doing its job, even
+# if nothing has gone red. Sundays are 7 days apart, so 10 allows one missed
+# run before it starts complaining, and still leaves ~50 days of runway.
+STALE_ROTATION_DAYS = 10
+
+
+def read_state() -> Dict[str, Any]:
+    try:
+        return json.loads(STATE_PATH.read_text())
+    except Exception:
+        return {}
+
+
+def record_rotation(info: "TokenInfo", written: Dict[str, bool]) -> None:
+    """Write when the token last rotated, for other jobs to read."""
+    state = read_state()
+    state.update({
+        "last_rotated_at": datetime.now(timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"),
+        "expires_at": info.expires_at,
+        "expiry_known": info.expiry_known,
+        "written_to_secret": bool(written.get("github_secret")),
+    })
+    try:
+        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        STATE_PATH.write_text(json.dumps(state, indent=2) + "\n")
+    except Exception as e:                                   # pragma: no cover
+        print(f"  ! could not write {STATE_PATH}: {e}", file=sys.stderr)
+
+
+def rotation_age_days() -> Optional[float]:
+    """Days since the last recorded rotation, or None if never recorded."""
+    raw = str(read_state().get("last_rotated_at") or "")
+    if not raw:
+        return None
+    try:
+        when = datetime.strptime(raw, "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=timezone.utc)
+    except Exception:
+        return None
+    return (datetime.now(timezone.utc) - when).total_seconds() / 86400.0
+
+
+def health_line() -> str:
+    """One sentence on the token, safe to print anywhere and never raises.
+
+    Written for the review card, so it has to survive every kind of bad day:
+    no credentials in this job, no network, no state file yet. A health
+    check that can take down the thing it is reporting on is worse than no
+    health check.
+
+    TWO THINGS MAKE THAT TRUE, and the second one is a trap this repository
+    has now fallen into five times.
+
+    1. The ROTATION DATE is read from a committed file and needs no
+       credentials and no network. That is the half of the answer that
+       predicts the outage ("nothing is renewing this"), so it is the half
+       that must never depend on anything.
+
+    2. The live check is wrapped in `except BaseException`, not `except
+       Exception`. settings() signals a missing credential with SystemExit,
+       which derives from BaseException and sails straight through an
+       `except Exception`. The review card is rendered by steps that are
+       deliberately given dummy Meta credentials, or none - so the first
+       version of this function took the card down in exactly the jobs it
+       was written to be safe in. Narrow it back and the tests in
+       test_revise.py and test_copy.py will say so.
+    """
+    state = ""
+    try:
+        info = inspect()
+        left = ("expiry not reported by the API"
+                if not info.expiry_known
+                else "never expires" if info.never_expires
+                else f"{info.days_left:.0f} days left")
+        state = f"valid, {left}" if info.valid else "**NOT VALID**"
+    except BaseException as e:                     # SystemExit included
+        state = f"not checked here ({type(e).__name__})"
+
+    # Never through settings(): this has to work with no credentials at all.
+    age = rotation_age_days()
+    if age is None:
+        rot = ("no refresh has ever been recorded - if this persists, the "
+               "weekly job is not running")
+    elif age > STALE_ROTATION_DAYS:
+        rot = (f"last refreshed {age:.0f} days ago, which is overdue "
+               f"(the job runs weekly)")
+    else:
+        rot = f"last refreshed {age:.0f} days ago"
+    return f"{state}; {rot}"
+
+
 def _put_github_secret(repo: str, pat: str, name: str, value: str) -> None:
     """Encrypt with the repo public key (libsodium sealed box) and PUT it."""
     from nacl import encoding, public  # PyNaCl
@@ -321,6 +436,96 @@ def _put_github_secret(repo: str, pat: str, name: str, value: str) -> None:
     )
     if r.status_code not in (201, 204):
         raise AuthError(f"GitHub returned {r.status_code}: {r.text}")
+
+
+def pat_status(pat: str = "") -> Dict[str, Any]:
+    """When does GH_PAT itself expire?
+
+    THE REFRESH DEPENDS ON A SECOND CREDENTIAL AND NOTHING WATCHED IT. The
+    weekly job renews the Instagram token by writing it back into a
+    repository secret, and that write is authenticated with GH_PAT. A PAT
+    that has expired turns the whole chain into a no-op, and the first
+    symptom is the Instagram token dying weeks later for what looks like an
+    unrelated reason.
+
+    GitHub puts the PAT's own expiry in a response header on any authenticated
+    REST call, so this costs one request and answers the question before it
+    becomes an outage.
+    """
+    pat = pat or _opt("GH_PAT")
+    if not pat:
+        return {"configured": False}
+    try:
+        r = requests.get("https://api.github.com/user",
+                         headers={"Authorization": f"Bearer {pat}",
+                                  "Accept": "application/vnd.github+json",
+                                  "X-GitHub-Api-Version": "2022-11-28"},
+                         timeout=TIMEOUT)
+    except Exception as e:
+        return {"configured": True, "ok": False, "error": type(e).__name__}
+    out: Dict[str, Any] = {"configured": True, "ok": r.status_code == 200,
+                           "status": r.status_code}
+    # Classic PATs report this; fine-grained ones usually do too. A PAT with
+    # no expiry reports nothing, which is not an error.
+    raw = (r.headers.get("github-authentication-token-expiration")
+           or r.headers.get("GitHub-Authentication-Token-Expiration") or "")
+    out["expires_raw"] = raw
+    if raw:
+        for fmt in ("%Y-%m-%d %H:%M:%S %z", "%Y-%m-%dT%H:%M:%S%z",
+                    "%Y-%m-%d %H:%M:%S UTC"):
+            try:
+                when = datetime.strptime(raw.strip(), fmt)
+                if when.tzinfo is None:
+                    when = when.replace(tzinfo=timezone.utc)
+                out["days_left"] = (
+                    when - datetime.now(timezone.utc)).total_seconds() / 86400.0
+                break
+            except ValueError:
+                continue
+    return out
+
+
+def bootstrap() -> Dict[str, Any]:
+    """Exchange a hand-made short-lived token for a 60-day one, in CI.
+
+    THE ONLY WAY BACK FROM A DEAD TOKEN IS A HUMAN RE-CONSENTING, and once
+    Meta has issued the short-lived token the rest is mechanical. The RUNBOOK
+    used to say to run `auth.py refresh` locally with IG_ACCESS_TOKEN set to
+    the short token, which assumes a working local checkout with credentials
+    - and this account is run entirely from a phone and the GitHub web UI.
+
+    So the short token arrives as a REPOSITORY SECRET (IG_BOOTSTRAP_TOKEN)
+    and this runs in Actions. A secret, deliberately, and never a
+    workflow_dispatch input: dispatch inputs are recorded on the run page,
+    this repository is public, and an hour is long enough for anybody reading
+    it to exchange that token for sixty days of their own.
+    """
+    short = _opt("IG_BOOTSTRAP_TOKEN")
+    if not short:
+        raise AuthError(
+            "IG_BOOTSTRAP_TOKEN is not set. Put the short-lived token from "
+            "the Graph API Explorer into that repository secret first - see "
+            "docs/RUNBOOK.md, 'Re-authorising from scratch'.")
+    print("Exchanging the bootstrap token for a long-lived one...")
+    res = refresh(short)
+    new = res["access_token"]
+    verify(new)
+    written = persist(new)
+    after = inspect(new)
+    record_rotation(after, written)
+    left = ("unknown" if not after.expiry_known
+            else f"{after.days_left:.1f} days")
+    print(f"Exchanged via {res['path']}. New token valid for {left}. "
+          f"Written: {written}")
+    if _opt("GITHUB_REPOSITORY") and not written.get("github_secret"):
+        raise AuthError(
+            "The new token was obtained and verified but could NOT be written "
+            "to the IG_ACCESS_TOKEN secret, so it has been lost. Fix GH_PAT "
+            "and run this again - the bootstrap token is still good for about "
+            "an hour.")
+    print("\nNow DELETE the IG_BOOTSTRAP_TOKEN secret: it has been used and "
+          "is no longer needed.")
+    return {"path": res["path"], "written": written, "after": asdict(after)}
 
 
 # ---------------------------------------------------------------------------
@@ -389,6 +594,7 @@ def ensure(force: bool = False) -> Dict[str, Any]:
     written = persist(new)
 
     after = inspect(new)
+    record_rotation(after, written)
     out.update({"refreshed": True, "path": res["path"],
                 "written": written, "after": asdict(after)})
     left = "unknown" if not after.expiry_known else f"{after.days_left:.1f} days"
@@ -491,6 +697,30 @@ def _main(argv):
         print(json.dumps(ensure(force=True), indent=2, default=str))
     elif cmd == "ensure":
         print(json.dumps(ensure(), indent=2, default=str))
+    elif cmd == "bootstrap":
+        print(json.dumps(bootstrap(), indent=2, default=str))
+    elif cmd == "health":
+        print(health_line())
+    elif cmd == "pat":
+        st = pat_status()
+        if not st.get("configured"):
+            print("GH_PAT is not set, so the weekly refresh cannot write the "
+                  "new token back. Posting will stop when this token expires.")
+            return 1
+        if not st.get("ok"):
+            print(f"GH_PAT is set but GitHub rejected it "
+                  f"({st.get('status') or st.get('error')}). The weekly "
+                  f"refresh cannot write the new token back.")
+            return 1
+        d = st.get("days_left")
+        if d is None:
+            print("GH_PAT works and reports no expiry date.")
+        else:
+            print(f"GH_PAT works and expires in {d:.0f} days.")
+            if d < 21:
+                print("  ACTION: renew it before it lapses, or the Instagram "
+                      "token will quietly stop rotating.")
+                return 1
     elif cmd == "verify":
         acct = verify()
         print("Token reaches the account:")
