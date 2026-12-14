@@ -14,10 +14,30 @@ from sources import Study                      # noqa: E402
 from vet import check_draft, vet               # noqa: E402
 
 
+# A TIME BOMB, DEFUSED.
+#
+# pub_date was the literal "2026-08-10". vet() hard-REJECTS anything older
+# than defaults.recency_days in config/niches.yaml, which is 75 - so from
+# about 24 October this fixture was 76 days old and every test that expected
+# a clean paper to PASS started failing with STALE. By 12 December it was 124
+# days old. ci.yml runs this suite on every push, so the suite had been red
+# for roughly seven weeks: it stopped being a check and became a thing to
+# scroll past, and nothing landed in that period was verified by it.
+#
+# The date is now relative to the window the config actually declares, so the
+# fixture ages with the rules instead of against the calendar. Tests that
+# need a stale paper say so explicitly, by passing pub_date themselves.
+def _fresh_date() -> str:
+    from datetime import date, timedelta
+    from vet import default_recency_days
+    return (date.today() - timedelta(days=max(1, default_recency_days() // 5))
+            ).isoformat()
+
+
 def mk(**kw) -> Study:
     base = dict(
         source="europepmc", ext_id="MED:1", title="A study of things",
-        abstract="x" * 900, journal="Nature", pub_date="2026-08-10",
+        abstract="x" * 900, journal="Nature", pub_date=_fresh_date(),
         doi="10.1000/abc", niche="psych",
     )
     base.update(kw)
