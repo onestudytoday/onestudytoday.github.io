@@ -522,3 +522,150 @@ def test_a_short_clip_is_looped_to_the_requested_length(tmp_path):
                     "-pix_fmt", "yuv420p", str(src)], check=True)
     info = reel.normalise_clip(src, tmp_path / "out.mp4", seconds=7.0)
     assert info["duration"] >= 6.5
+
+
+# ---------------------------------------------------------------------------
+# COLOUR RANGE, which is what "pix_fmt is yuvj420p" was really reporting
+#
+# Five reel tests went red in CI on 14 Dec with
+#
+#     reel.mp4 pix_fmt is yuvj420p, expected yuv420p
+#
+# while passing on every machine with an older ffmpeg. The slides are JPEGs
+# and JPEG is FULL range; `-pix_fmt yuv420p` converts the pixel format and
+# leaves the range alone, and whether ffprobe then folds full-range yuv420p
+# back into the name "yuvj420p" depends on the build. So the encode asks for
+# an outcome on one ffmpeg and specifies it on another - which is not a thing
+# to leave to the runner image, because the failure it causes at Meta is a
+# bare `status_code: ERROR` hours later in a different workflow run.
+# ---------------------------------------------------------------------------
+@needs_ffmpeg
+def test_the_encode_forces_limited_range_not_just_a_pixel_format(tmp_path):
+    dest = tmp_path / "reel.mp4"
+    info = reel.build_reel("POST", images=_slide_files(tmp_path, n=2), dest=dest)
+    assert info["pix_fmt"] == "yuv420p"
+    assert str(info.get("color_range") or "").lower() != "pc", info
+
+
+@needs_ffmpeg
+def test_the_feature_reel_forces_it_too(tmp_path):
+    from PIL import Image
+    img = tmp_path / "cover.jpg"
+    Image.new("RGB", (1080, 1350), (20, 40, 90)).save(img, "JPEG")
+    info = reel.build_feature_reel("POST", img, seconds=4.0,
+                                   dest=tmp_path / "f.mp4")
+    assert info["pix_fmt"] == "yuv420p"
+    assert str(info.get("color_range") or "").lower() != "pc", info
+
+
+def _captured_encode_argv(monkeypatch, build):
+    """The ffmpeg command line both builders actually hand to subprocess.
+
+    Asserted against the COMMAND, not against the source text. Grepping the
+    file for the constant's name passes just as happily when the constant is
+    defined, mentioned twice in a comment, and used nowhere - which is
+    exactly what the first version of this test did, and both mutations of
+    the fix survived it.
+    """
+    seen = []
+    real = reel.subprocess.run
+
+    def spy(cmd, *a, **k):
+        if isinstance(cmd, (list, tuple)):
+            seen.append(list(cmd))
+        return real(cmd, *a, **k)
+
+    monkeypatch.setattr(reel.subprocess, "run", spy)
+    try:
+        build()
+    except Exception:
+        pass            # the encode may fail without ffmpeg; the argv is the point
+    return [c for c in seen if "libx264" in c]
+
+
+@pytest.mark.parametrize("which", ["slideshow", "feature"])
+def test_both_encoders_pin_the_range_in_the_filter_graph(which, tmp_path,
+                                                          monkeypatch):
+    """A filter is the difference between asking the encoder for an outcome
+    and specifying it. Reduced back to `-pix_fmt yuv420p` alone, the next
+    ffmpeg bump in the runner image reopens the bug."""
+    from PIL import Image
+    if which == "slideshow":
+        build = lambda: reel.build_reel(
+            "POST", images=_slide_files(tmp_path, n=2),
+            dest=tmp_path / "a.mp4")
+    else:
+        img = tmp_path / "cover.jpg"
+        Image.new("RGB", (1080, 1350), (20, 40, 90)).save(img, "JPEG")
+        build = lambda: reel.build_feature_reel(
+            "POST", img, seconds=4.0, dest=tmp_path / "b.mp4")
+
+    cmds = _captured_encode_argv(monkeypatch, build)
+    assert cmds, f"no libx264 encode was run for {which}"
+    cmd = cmds[-1]
+    vf = cmd[cmd.index("-vf") + 1] if "-vf" in cmd else ""
+    assert reel.PIX_FILTER in vf, (
+        f"{which} does not force the range in its filter graph: -vf {vf!r}")
+    assert "-color_range" in cmd and cmd[cmd.index("-color_range") + 1] == "tv"
+
+
+@needs_ffmpeg
+def test_a_full_range_file_is_caught_rather_than_published(tmp_path):
+    """The guard itself, against a file deliberately encoded the wrong way -
+    which is exactly what the old command produced on the newer ffmpeg."""
+    import subprocess as _sp
+    frames = _slide_files(tmp_path, n=2)
+    seq = tmp_path / "seq"
+    seq.mkdir()
+    for i, f in enumerate(frames, start=1):
+        (seq / f"{i:06d}.jpg").write_bytes(f.read_bytes())
+    bad = tmp_path / "bad.mp4"
+    # Looped, so the clip clears MIN_DURATION_S and the range check is what
+    # the test actually reaches.
+    _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30",
+             "-stream_loop", "-1", "-i", str(seq / "%06d.jpg"),
+             "-f", "lavfi", "-i",
+             "anullsrc=channel_layout=stereo:sample_rate=44100",
+             "-c:v", "libx264", "-r", "30", "-t", "4",
+             "-c:a", "aac", "-shortest", str(bad)], check=True)
+    with pytest.raises(reel.ReelError) as e:
+        reel.verify(bad)
+    assert "yuvj420p" in str(e.value) or "full colour range" in str(e.value)
+    assert "PIX_FILTER" in str(e.value)
+
+
+
+@needs_ffmpeg
+def test_a_limited_looking_file_that_is_really_full_range_is_still_caught(
+        tmp_path):
+    """pix_fmt and colour range can disagree: this file reports yuv420p and
+    is tagged pc. The pix_fmt check waves it through, so the range check is
+    the only thing standing between it and Meta's bare ERROR."""
+    import subprocess as _sp
+    frames = _slide_files(tmp_path, n=2)
+    seq = tmp_path / "seq2"
+    seq.mkdir()
+    for i, f in enumerate(frames, start=1):
+        (seq / f"{i:06d}.jpg").write_bytes(f.read_bytes())
+    bad = tmp_path / "pc.mp4"
+    _sp.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "30",
+             "-stream_loop", "-1", "-i", str(seq / "%06d.jpg"),
+             "-f", "lavfi", "-i",
+             "anullsrc=channel_layout=stereo:sample_rate=44100",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-color_range", "pc",
+             "-r", "30", "-t", "4", "-c:a", "aac", "-shortest", str(bad)],
+            check=True)
+    probed = reel._probe(bad)
+    v = next(s for s in probed["streams"] if s["codec_type"] == "video")
+    if v["pix_fmt"] != "yuv420p":
+        # On ffmpeg 6 the two are welded together: ask for yuv420p with pc
+        # range and ffprobe calls the result yuvj420p, so the pix_fmt check
+        # catches it and this one cannot be reached. The decoupling only
+        # exists on the newer ffmpeg - which is the build this guard is for,
+        # and the build CI actually runs.
+        pytest.skip(f"this ffmpeg folds range into the name ({v['pix_fmt']}); "
+                    f"the range check cannot be isolated here")
+    assert str(v.get("color_range")).lower() == "pc"
+    with pytest.raises(reel.ReelError) as e:
+        reel.verify(bad)
+    assert "full colour range" in str(e.value)
