@@ -188,9 +188,19 @@ def _info(expires_at=None, valid=True):
                            scopes=[], raw={})
 
 
+# conftest redirects auth.STATE_PATH into tmp for every test, so that no run
+# can leave a real-looking rotation date in data/. These two tests are about
+# the REAL path, so they take it from the module source rather than from the
+# patched attribute.
+_REAL_STATE = _ROOT / "data" / "token_state.json"
+
+
 def test_the_rotation_date_is_written_somewhere_that_survives_the_runner():
-    assert _auth.STATE_PATH.parent.name == "data"
-    assert _auth.STATE_PATH.name.endswith(".json")
+    import re
+    src = (_ROOT / "src" / "auth.py").read_text()
+    m = re.search(r'STATE_PATH\s*=\s*ROOT\s*/\s*"([^"]+)"\s*/\s*"([^"]+)"', src)
+    assert m, "STATE_PATH is no longer a plain path under the repo"
+    assert m.group(1) == "data" and m.group(2).endswith(".json")
 
 
 def test_the_rotation_record_is_not_gitignored():
@@ -199,8 +209,7 @@ def test_the_rotation_record_is_not_gitignored():
     on CI, which is the only place it runs."""
     import subprocess
     r = subprocess.run(["git", "check-ignore", "-q",
-                        str(_auth.STATE_PATH.relative_to(_ROOT))],
-                       cwd=_ROOT)
+                        str(_REAL_STATE.relative_to(_ROOT))], cwd=_ROOT)
     assert r.returncode != 0, "data/token_state.json is gitignored"
 
 
@@ -218,40 +227,60 @@ def test_a_stale_rotation_is_reported_as_overdue(tmp_path, monkeypatch):
     monkeypatch.setattr(_auth, "STATE_PATH", tmp_path / "token_state.json")
     (tmp_path / "token_state.json").write_text(_json.dumps(
         {"last_rotated_at": "2026-10-07T12:00:00Z"}))
-    monkeypatch.setattr(_auth, "inspect", lambda *a, **k: _info())
     line = _auth.health_line()
-    assert "overdue" in line, line
+    assert "OVERDUE" in line.upper(), line
 
 
 def test_never_having_rotated_is_reported_too(tmp_path, monkeypatch):
     monkeypatch.setattr(_auth, "STATE_PATH", tmp_path / "nope.json")
-    monkeypatch.setattr(_auth, "inspect", lambda *a, **k: _info())
     assert "no refresh has ever been recorded" in _auth.health_line()
 
 
-def test_the_health_line_survives_having_no_credentials(monkeypatch):
+def test_the_card_never_calls_meta_to_render_a_status_line(monkeypatch):
+    """THE REGRESSION. The first version called inspect(), which makes a live
+    HTTPS request to graph.instagram.com - from the daily draft, from every
+    revise/reimage/reniche, and from CI, which supplies dummy Meta
+    credentials and would therefore fire real requests at Meta with a junk
+    token on every push. A status line is not worth a network call, least of
+    all on a path whose job is to render a page."""
+    def boom(*a, **k):
+        raise AssertionError("health_line() made a network call")
+    monkeypatch.setattr(_auth, "inspect", boom)
+    monkeypatch.setattr(_auth.requests, "get", boom)
+    monkeypatch.setattr(_auth.requests, "post", boom)
+    _auth.health_line()                   # must not raise
+
+
+def test_the_health_line_needs_no_credentials_at_all(monkeypatch):
     """settings() signals a missing credential with SystemExit, which is NOT
-    caught by `except Exception`. The review card is built by steps that are
-    given dummy Meta credentials or none at all, so a health line that dies
-    on SystemExit would take down the card in exactly the jobs it exists to
-    report in. This repo has hit that trap five times now."""
+    caught by `except Exception` - a trap this repo has hit five times. The
+    card is built by steps given dummy Meta values or none, so the line has
+    to come from disk and never go near settings()."""
+    import config
     def boom(*a, **k):
         raise SystemExit("Missing required setting: META_APP_ID")
-    monkeypatch.setattr(_auth, "inspect", boom)
-    line = _auth.health_line()           # must not raise
-    assert "SystemExit" in line or "not checked" in line
+    monkeypatch.setattr(config, "settings", boom)
+    _auth.health_line()                   # must not raise
 
 
-def test_the_health_line_still_reports_rotation_with_no_credentials(
-        tmp_path, monkeypatch):
-    """The half that predicts the outage must not depend on the half that
-    needs secrets."""
+def test_an_expired_token_says_so_in_words(tmp_path, monkeypatch):
+    import time as _t
     monkeypatch.setattr(_auth, "STATE_PATH", tmp_path / "token_state.json")
     (tmp_path / "token_state.json").write_text(_json.dumps(
-        {"last_rotated_at": "2026-10-07T12:00:00Z"}))
-    monkeypatch.setattr(_auth, "inspect",
-                        lambda *a, **k: (_ for _ in ()).throw(SystemExit("x")))
-    assert "overdue" in _auth.health_line()
+        {"last_rotated_at": "2026-10-07T12:00:00Z",
+         "expiry_known": True, "expires_at": _t.time() - 5 * 86400}))
+    assert "EXPIRED 5 days ago" in _auth.health_line()
+
+
+def test_a_refresh_that_could_not_be_saved_is_called_out(tmp_path, monkeypatch):
+    """A rotation that never reached the secret is the exact failure that
+    cost sixty days, and from the outside it looks like a successful one."""
+    monkeypatch.setattr(_auth, "STATE_PATH", tmp_path / "token_state.json")
+    (tmp_path / "token_state.json").write_text(_json.dumps(
+        {"last_rotated_at": _auth.datetime.now(
+            _auth.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+         "written_to_secret": False}))
+    assert "could NOT be written back" in _auth.health_line()
 
 
 def test_the_review_card_carries_the_token_line():
