@@ -109,9 +109,24 @@ def anthropic_key() -> str:
     return _opt("ANTHROPIC_API_KEY")
 
 
+# THE MODEL, DEFINED ONCE.
+#
+# This was the literal "claude-sonnet-4-5" in two places. Anthropic retired
+# that model on 30 Nov 2026, every API call began returning 404
+# not_found_error, and from then on every candidate failed at drafting - so
+# no post was drafted in any niche until 15 Dec. The runs stayed green,
+# because each failure was caught per candidate and the loop moved on.
+#
+# When this one is retired in turn, set a repository VARIABLE named
+# DRAFT_MODEL (Settings -> Secrets and variables -> Actions -> Variables)
+# - no code change needed. Current models and retirement dates:
+# https://platform.claude.com/docs/en/about-claude/model-deprecations
+DEFAULT_DRAFT_MODEL = "claude-sonnet-5-5"
+
+
 def draft_model() -> str:
     """The model id used for drafting and interest scoring. See anthropic_key()."""
-    return _opt("DRAFT_MODEL", "claude-sonnet-4-5")
+    return _opt("DRAFT_MODEL", DEFAULT_DRAFT_MODEL)
 
 
 @dataclass(frozen=True)
@@ -152,7 +167,7 @@ def settings() -> Settings:
         ig_business_account_id=_req("IG_BUSINESS_ACCOUNT_ID"),
         graph_version=_opt("GRAPH_VERSION", "v23.0"),
         anthropic_api_key=_opt("ANTHROPIC_API_KEY"),
-        draft_model=_opt("DRAFT_MODEL", "claude-sonnet-4-5"),
+        draft_model=_opt("DRAFT_MODEL", DEFAULT_DRAFT_MODEL),
         public_image_base=_opt("PUBLIC_IMAGE_BASE"),
         github_repo=_opt("GITHUB_REPOSITORY"),
         github_pat=_opt("GH_PAT"),
