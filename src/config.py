@@ -121,7 +121,15 @@ def anthropic_key() -> str:
 # DRAFT_MODEL (Settings -> Secrets and variables -> Actions -> Variables)
 # - no code change needed. Current models and retirement dates:
 # https://platform.claude.com/docs/en/about-claude/model-deprecations
-DEFAULT_DRAFT_MODEL = "claude-sonnet-5-5"
+#
+# claude-sonnet-5, NOT claude-sonnet-5-5, which was the first replacement
+# tried. Sonnet 5.5 rejects a forced tool_choice outright ("type tool and
+# any are not supported for this model"), and forcing the tool call is how
+# every model call in this repo gets its JSON back. Sonnet 5 accepts it and
+# is documented as active until at least 30 Jun 2027. llm.call_tool() falls
+# back to `auto` on models that refuse, so pointing DRAFT_MODEL at a newer
+# one still works - this default is just the one that needs no fallback.
+DEFAULT_DRAFT_MODEL = "claude-sonnet-5"
 
 
 def draft_model() -> str:
