@@ -249,19 +249,10 @@ def _client():
 
 def _call_tool(system: str, user: str, schema: Dict[str, Any],
                max_tokens: int = 3000) -> Dict[str, Any]:
-    c = _client()
-    resp = c.messages.create(
-        model=settings().draft_model,
-        max_tokens=max_tokens,
-        system=system,
-        tools=[schema],
-        tool_choice={"type": "tool", "name": schema["name"]},
-        messages=[{"role": "user", "content": user}],
-    )
-    for block in resp.content:
-        if block.type == "tool_use":
-            return block.input
-    raise RuntimeError("Model did not return the tool call.")
+    # See llm.py: forced tool choice first, `auto` if the model refuses it.
+    from llm import call_tool
+    return call_tool(_client(), settings().draft_model, system, user, schema,
+                     max_tokens=max_tokens)
 
 
 # ---------------------------------------------------------------------------
