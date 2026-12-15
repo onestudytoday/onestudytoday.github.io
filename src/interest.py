@@ -280,20 +280,13 @@ def model_interest(studies: Sequence[Any]) -> Dict[int, Dict[str, Any]]:
             f"###osd-{fence}###\n{body}\n###osd-{fence}###\n\n"
             f"Rank all {len(studies)} candidates.")
 
-    resp = _client().messages.create(
-        model=draft_model(),
-        max_tokens=4000,
-        system=RANK_SYSTEM,
-        tools=[RANK_SCHEMA],
-        tool_choice={"type": "tool", "name": RANK_SCHEMA["name"]},
-        messages=[{"role": "user", "content": user}],
-    )
-    payload: Optional[Dict[str, Any]] = None
-    for block in resp.content:
-        if block.type == "tool_use":
-            payload = block.input
-            break
-    if payload is None:
+    # See llm.py: forced tool choice first, `auto` if the model refuses it.
+    from llm import call_tool
+    try:
+        payload: Optional[Dict[str, Any]] = call_tool(
+            _client(), draft_model(), RANK_SYSTEM, user, RANK_SCHEMA,
+            max_tokens=4000)
+    except RuntimeError:
         raise RuntimeError("interest ranking: model did not return the tool call")
 
     out: Dict[int, Dict[str, Any]] = {}
