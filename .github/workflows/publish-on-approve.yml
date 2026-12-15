@@ -220,6 +220,9 @@ jobs:
           ACTION: ${{ steps.what.outputs.action }}
           INSTRUCTION: ${{ steps.what.outputs.instruction }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Optional override for when the default model is retired - see
+          # config.DEFAULT_DRAFT_MODEL. Unset or empty means the default.
+          DRAFT_MODEL: ${{ vars.DRAFT_MODEL }}
           # Four dummy placeholders - NOT the real credentials.
           #
           # config.settings() is all-or-nothing: it hard-requires the four
