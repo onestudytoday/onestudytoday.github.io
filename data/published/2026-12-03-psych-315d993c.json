@@ -154,7 +154,7 @@
     "unverified_numbers": [],
     "publishable": false
   },
-  "status": "approved",
+  "status": "published",
   "source": {
     "abstract": "Background Few longitudinal studies have jointly examined adolescent substance use and psychiatric disorders. We examined their associations with first and medically serious suicide attempts. Methods This secondary analysis of a four-wave Brazilian cohort (2010-11 to 2023-25; baseline mean age 10\u00b72 years, range 5\u00b79-14\u00b74) used weighted attained-age Cox models of seven time-varying histories, multiple imputation and Holm correction. First suicide attempt was the primary endpoint; outcomes were ascertained at final assessment. Sex was reported by caregivers at baseline. Findings Among 2335 eligible participants, 1058 (45\u00b73%) were girls/women and 1277 (54\u00b77%) boys/men; 1307 (56\u00b70%) were White, 713 (30\u00b75%) Brown, 305 (13\u00b71%) Black, five (0\u00b72%) Indigenous, four (0\u00b72%) Asian, and one ( Interpretation Findings support routine screening for alcohol use, cannabis use and depression in adolescent care. Self- and parent-reported measures, two-city public-school sampling, sparse serious events (n = 91) and attenuation with prospective-record definitions limit interpretation. Funding CNPq, FAPESP, European Research Council, UK Medical Research Council, Banco Industrial do Brasil.",
     "source": "europepmc",
@@ -183,5 +183,19 @@
   },
   "review": {
     "forced": true
+  },
+  "published": {
+    "media_id": "17913477474326228",
+    "kind": "CAROUSEL",
+    "at": "2026-12-15T16:55:06Z"
+  },
+  "crosspost": {
+    "at": "2026-12-15T16:55:06Z",
+    "posted": [],
+    "skipped": [
+      "bluesky",
+      "threads"
+    ],
+    "failed": {}
   }
 }
