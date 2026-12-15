@@ -196,3 +196,137 @@ def test_the_issue_names_the_api_as_the_cause():
     src = (ROOT / ".github" / "workflows" / "daily-draft.yml").read_text()
     assert "STOPPED: the model API refused" in src
     assert "The model API refused every request" in src
+
+
+# ---------------------------------------------------------------------------
+# THE SECOND FAILURE, 15 DEC: the replacement refused the request shape
+#
+# claude-sonnet-5-5 was the documented replacement for the retired model, and
+# every draft then failed with
+#
+#     400 tool_choice: type "tool" and "any" are not supported for this model.
+#
+# Forcing the tool call is how every model call here gets JSON back. Newer
+# models accept only `auto`/`none`. So: a default that accepts the forced
+# call, and llm.call_tool() falling back to `auto` for one that does not.
+# ---------------------------------------------------------------------------
+import llm  # noqa: E402
+
+LIVE_400 = ('400 tool_choice: type "tool" and "any" are not supported for '
+            'this model. (request_id: req_011Ci3jFgoiYfgDYryBwyXEp, path: '
+            '/v1/messages, type: invalid_request_error)')
+
+# From platform.claude.com/docs/en/api/errors, 15 Dec 2026.
+REJECTS_FORCED_TOOL = {"claude-sonnet-5-5", "claude-opus-5-5"}
+
+
+def test_the_default_model_accepts_a_forced_tool_call():
+    assert config.DEFAULT_DRAFT_MODEL not in REJECTS_FORCED_TOOL
+
+
+class _BadRequest(Exception):
+    status_code = 400
+
+
+class _Block:
+    def __init__(self, type, name=None, input=None):
+        self.type, self.name, self.input = type, name, input
+
+
+class _Resp:
+    def __init__(self, *blocks):
+        self.content = list(blocks)
+
+
+class _Client:
+    """Stands in for anthropic.Anthropic: records each request, replays a
+    scripted list of responses or exceptions."""
+    def __init__(self, *script):
+        self.script, self.calls = list(script), []
+        self.messages = self
+
+    def create(self, **kw):
+        self.calls.append(kw)
+        nxt = self.script.pop(0)
+        if isinstance(nxt, BaseException):
+            raise nxt
+        return nxt
+
+
+SCHEMA = {"name": "answer", "description": "d",
+          "input_schema": {"type": "object", "properties": {}}}
+
+
+def test_a_model_that_refuses_forced_choice_is_retried_with_auto():
+    """THE REGRESSION, at the call itself."""
+    c = _Client(_BadRequest(LIVE_400),
+                _Resp(_Block("tool_use", "answer", {"ok": 1})))
+    assert llm.call_tool(c, "claude-sonnet-5-5", "sys", "hi", SCHEMA) == {"ok": 1}
+    assert c.calls[0]["tool_choice"] == {"type": "tool", "name": "answer"}
+    assert c.calls[1]["tool_choice"] == {"type": "auto"}
+    assert "`answer` tool" in c.calls[1]["messages"][0]["content"]
+    assert c.calls[1]["max_tokens"] >= llm.AUTO_MIN_TOKENS
+
+
+def test_a_model_that_accepts_it_is_asked_once():
+    c = _Client(_Resp(_Block("tool_use", "answer", {"ok": 1})))
+    llm.call_tool(c, "claude-sonnet-5", "sys", "hi", SCHEMA)
+    assert len(c.calls) == 1
+
+
+def test_thinking_blocks_before_the_tool_call_are_skipped():
+    """Newer models open with thinking blocks; content[0] is then not the
+    tool call, and reading by position returns nothing."""
+    c = _Client(_Resp(_Block("thinking"), _Block("text"),
+                      _Block("tool_use", "answer", {"ok": 2})))
+    assert llm.call_tool(c, "m", "s", "u", SCHEMA) == {"ok": 2}
+
+
+def test_any_other_api_error_is_not_retried():
+    """A retired model or a bad key must reach the caller unchanged, so the
+    pipeline can tell it from a per-paper failure and stop."""
+    c = _Client(_NotFound(LIVE_404))
+    with pytest.raises(_NotFound):
+        llm.call_tool(c, "m", "s", "u", SCHEMA)
+    assert len(c.calls) == 1
+
+
+def test_no_tool_call_at_all_is_an_error_not_an_empty_answer():
+    c = _Client(_Resp(_Block("text")))
+    with pytest.raises(RuntimeError):
+        llm.call_tool(c, "m", "s", "u", SCHEMA)
+
+
+def test_nothing_builds_its_own_model_request_any_more():
+    """Two hand-rolled copies of the request is how one of them gets fixed
+    and the other does not."""
+    for f in (ROOT / "src").glob("*.py"):
+        if f.name == "llm.py":
+            continue
+        code = "\n".join(l for l in f.read_text().splitlines()
+                         if not l.lstrip().startswith("#"))
+        assert "messages.create(" not in code, f.name
+        assert "tool_choice" not in code, f.name
+
+
+def test_the_live_400_is_recognised_as_account_wide():
+    assert pipeline._is_account_error(_BadRequest(LIVE_400))
+
+
+def test_the_same_unknown_error_twice_stops_the_run(monkeypatch, ci_env):
+    """The backstop for errors nobody has listed yet. Two papers failing
+    identically is not about the papers."""
+    calls = []
+
+    def draft(st, rep):
+        calls.append(st.title)
+        raise Exception(f"502 upstream exploded (request_id: req_{len(calls)})")
+
+    monkeypatch.setattr(pipeline, "fetch_candidates",
+                        lambda *a, **k: [_study(i) for i in range(16)])
+    monkeypatch.setattr(pipeline, "vet", lambda *a, **k: _passing_report())
+    monkeypatch.setattr(pipeline, "draft_post", draft)
+    monkeypatch.setattr(pipeline, "save_ledger", lambda *a, **k: None)
+    with pytest.raises(SystemExit):
+        pipeline.run(niche="nature", days=75)
+    assert len(calls) == 2, calls
