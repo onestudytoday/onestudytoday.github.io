@@ -102,6 +102,9 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Optional override for when the default model is retired - see
+          # config.DEFAULT_DRAFT_MODEL. Unset or empty means the default.
+          DRAFT_MODEL: ${{ vars.DRAFT_MODEL }}
           # Optional. Leave this secret unset and sourcing just uses the free
           # citations + open-access fallback (sources.engagement_proxy) - a
           # real Altmetric attention score only kicks in once this exists.
@@ -252,8 +255,12 @@ jobs:
               labels: ["review", post.niche]
             });
 
+      # always(): pipeline.py now exits non-zero when the model API refuses
+      # every request (retired model, bad key, no credit), which turns the
+      # run red - and without always() that would also skip the one step
+      # that says why.
       - name: Report when nothing survived vetting
-        if: steps.draft.outputs.post_file == ''
+        if: always() && steps.draft.outputs.post_file == ''
         uses: actions/github-script@v7
         with:
           script: |
@@ -276,7 +283,12 @@ jobs:
             const rejected = (log.match(/REJECTED/g) || []).length;
 
             let why;
-            if (!fetched || fetched[1] === "0") {
+            const stopped = /STOPPED: the model API refused/.test(log);
+            if (stopped) {
+              why = "**The model API refused every request** - a retired "
+                  + "model, a bad key or no credit. Not a sourcing or vetting "
+                  + "problem. The exact error is at the end of the log below.";
+            } else if (!fetched || fetched[1] === "0") {
               why = "**The sources returned nothing.** Not a vetting problem - "
                   + "the search itself came back empty. Check the funnel below "
                   + "for an API error.";
@@ -309,7 +321,8 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner, repo: context.repo.repo,
               title: `No post today — ${
-                (drafted > 0 && failed >= drafted) ? "every draft failed"
+                stopped ? "the model API refused (see first line)"
+                : (drafted > 0 && failed >= drafted) ? "every draft failed"
                 : (!fetched || fetched[1] === "0") ? "the sources returned nothing"
                 : "nothing cleared vetting"}`,
               body: why + "\n\n"
