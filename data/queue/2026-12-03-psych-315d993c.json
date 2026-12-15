@@ -1,0 +1,184 @@
+{
+  "id": "2026-12-03-psych-315d993c",
+  "niche": "psych",
+  "study": {
+    "key": "315d993cb85ac3d7",
+    "title": "Alcohol, cannabis use, and depression histories as markers of suicide attempts and medically serious suicide attempts: a longitudinal cohort study in Brazil",
+    "journal": "Lancet regional health. Americas",
+    "pub_date": "2026-12-03",
+    "pub_date_display": "Dec 3, 2026",
+    "doi": "10.1016/j.lana.2026.101720",
+    "doi_display": "doi.org/10.1016/j.lana.2026.101720",
+    "url": "https://doi.org/10.1016/j.lana.2026.101720",
+    "is_preprint": false,
+    "server": "",
+    "n": 91,
+    "authors": [
+      "Damiano RF",
+      "Pan PM",
+      "Caye A",
+      "Ito LT",
+      "Belangero S",
+      "Bryan CJ"
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "Lancet Regional Health Americas",
+    "headline": "Teen drinking, weed use and depression together **mark who later tries suicide**"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why this matters",
+      "basis": "stated",
+      "title": "Doctors could screen for three ordinary things to flag teens at higher risk",
+      "body": "The study tracked kids in Brazil for over a decade. It treated drinking, cannabis use and depression as warning signs worth watching, not facts to note and forget.\n\nThe authors say this backs routine screening for all three in teen care.",
+      "stat": null
+    },
+    {
+      "eyebrow": "What they found",
+      "title": "Alcohol use, cannabis use and depression histories each went together with later suicide attempts",
+      "body": "Researchers followed 2335 people from about age 10 into their twenties. They checked who had used alcohol, used cannabis, or had depression earlier in life.\n\nThose histories lined up with who later had a first suicide attempt, and who had one serious enough to need medical care.",
+      "stat": {
+        "value": "91",
+        "label": "medically serious suicide attempts recorded"
+      }
+    },
+    {
+      "eyebrow": "The setup",
+      "title": "A four wave cohort in two Brazilian cities followed the same kids from childhood to young adulthood",
+      "body": "Data came from four check-ins between 2010 and 2025, starting around age 10. Over half the group were boys, most White or Brown by caregiver report.\n\nModels adjusted for age and corrected for testing many factors at once."
+    }
+  ],
+  "caveats": [
+    "This study found a pattern, not a cause. Something else could explain the link.",
+    "Sample size was 91 medically serious attempts, worth replicating before anyone changes what they do.",
+    "Measures relied on self and parent reports, which can miss or misstate real events.",
+    "The study sampled two cities' public schools, so results may not hold everywhere."
+  ],
+  "cta": {
+    "headline": "Send this to someone who works with teens",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "Three ordinary teenage struggles, tracked for over a decade, went together with who later attempted suicide and who needed medical care for it.",
+  "hashtag_set": "health",
+  "shape": "",
+  "vet": {
+    "key": "315d993cb85ac3d7",
+    "verdict": "HOLD",
+    "score": 52,
+    "flags": [
+      {
+        "code": "CORRELATIONAL",
+        "severity": "warn",
+        "message": "Design reads as observational (cohort (observational)); markers: cohort, association",
+        "caveat": "This study found a pattern, not a cause. Something else could explain the link.",
+        "draft_rule": "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+      },
+      {
+        "code": "SMALL_SAMPLE",
+        "severity": "note",
+        "message": "91 participants - modest.",
+        "caveat": "Sample size was 91 \u2014 worth replicating before anyone changes what they do.",
+        "draft_rule": null
+      },
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Lancet regional health. Americas' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      }
+    ],
+    "design": "cohort (observational)",
+    "sample_size": 91,
+    "subjects": "human",
+    "journal_tier": null,
+    "causal_language_banned": true,
+    "species": [],
+    "required_caveats": [
+      "This study found a pattern, not a cause. Something else could explain the link.",
+      "Sample size was 91 \u2014 worth replicating before anyone changes what they do."
+    ],
+    "required_badges": [],
+    "draft_rules": [
+      "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+    ],
+    "notes": [
+      "Open access - readers can actually read the full paper."
+    ]
+  },
+  "qa": {
+    "format": "explainer",
+    "lint_errors": [
+      "slide1.body: 41 words, spec is 30-40",
+      "slide2.body: 47 words, spec is 30-40"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "2335",
+          "found_in_abstract": true
+        },
+        {
+          "number": "91",
+          "found_in_abstract": true
+        },
+        {
+          "number": "10",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2010",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2025",
+          "found_in_abstract": true
+        },
+        {
+          "number": "three",
+          "found_in_abstract": true
+        },
+        {
+          "number": "four",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Background Few longitudinal studies have jointly examined adolescent substance use and psychiatric disorders. We examined their associations with first and medically serious suicide attempts. Methods This secondary analysis of a four-wave Brazilian cohort (2010-11 to 2023-25; baseline mean age 10\u00b72 years, range 5\u00b79-14\u00b74) used weighted attained-age Cox models of seven time-varying histories, multiple imputation and Holm correction. First suicide attempt was the primary endpoint; outcomes were ascertained at final assessment. Sex was reported by caregivers at baseline. Findings Among 2335 eligible participants, 1058 (45\u00b73%) were girls/women and 1277 (54\u00b77%) boys/men; 1307 (56\u00b70%) were White, 713 (30\u00b75%) Brown, 305 (13\u00b71%) Black, five (0\u00b72%) Indigenous, four (0\u00b72%) Asian, and one ( Interpretation Findings support routine screening for alcohol use, cannabis use and depression in adolescent care. Self- and parent-reported measures, two-city public-school sampling, sparse serious events (n = 91) and attenuation with prospective-record definitions limit interpretation. Funding CNPq, FAPESP, European Research Council, UK Medical Research Council, Banco Industrial do Brasil.",
+    "source": "europepmc",
+    "ext_id": "MED:43169012",
+    "pub_types": [
+      "research-article",
+      "Journal Article"
+    ],
+    "publisher": "Elsevier BV",
+    "license": "http://creativecommons.org/licenses/by/4.0/;https://www.elsevier.com/legal/tdmrep-license;https://www.elsevier.com/tdm/userlicense/1.0/"
+  },
+  "source_niche": "psych",
+  "cover_art": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Depression-loss_of_loved_one.jpg/1920px-Depression-loss_of_loved_one.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licence": "Public domain",
+    "author": "Baker131313",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Depression-loss of loved one.jpg",
+    "query": "depression",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-03-psych-315d993c/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'psych'"
+  }
+}
