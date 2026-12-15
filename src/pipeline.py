@@ -148,6 +148,30 @@ def pick_friday_source_niche() -> str:
 
 
 # ---------------------------------------------------------------------------
+def _is_account_error(e: BaseException) -> bool:
+    """Is this a failure every candidate would hit, rather than this one?
+
+    Matched on the SDK's exception types where they exist and on the HTTP
+    status otherwise: 401 (bad key), 403 (no access), 404 on the model (retired
+    or misspelled), and a 400 about the credit balance. Anything else - a
+    lint failure, one malformed response, a timeout - stays per candidate,
+    because the next paper may well succeed.
+    """
+    name = type(e).__name__
+    if name in ("AuthenticationError", "PermissionDeniedError"):
+        return True
+    status = getattr(e, "status_code", None)
+    msg = str(e).lower()
+    if status in (401, 403):
+        return True
+    if (status == 404 or name == "NotFoundError" or "not_found_error" in msg) \
+            and "model" in msg:
+        return True
+    if "credit balance" in msg:
+        return True
+    return False
+
+
 def run(niche: Optional[str] = None, days: Optional[int] = None, limit: int = 1,
         use_api: bool = True, dry_source: bool = False) -> List[Dict[str, Any]]:
     # None, not a literal. The publication window is defined once, in
@@ -201,6 +225,24 @@ def run(niche: Optional[str] = None, days: Optional[int] = None, limit: int = 1,
                 else skeleton(st, rep)
         except Exception as e:
             print(f"           ! drafting failed: {e}")
+            # STOP on an error that is about the ACCOUNT, not this paper.
+            #
+            # A retired model, a revoked key or an empty credit balance fails
+            # every candidate identically. Catching it per candidate and
+            # moving on is what turned Anthropic retiring claude-sonnet-4-5 on
+            # 30 Nov into two weeks of green runs and no posts: sixteen
+            # candidates a day each tried, each failed the same way, and the
+            # job reported success. Raising makes the run go RED, which is
+            # the one signal Actions puts in front of you.
+            if _is_account_error(e):
+                raise SystemExit(
+                    "\nSTOPPED: the model API refused the request for a reason "
+                    "that will fail every candidate, so no more were tried.\n"
+                    f"  {e}\n"
+                    "If the model was retired, set a repository variable "
+                    "DRAFT_MODEL to a current model id (or update "
+                    "config.DEFAULT_DRAFT_MODEL). If it is the key or the "
+                    "credit balance, fix it at console.anthropic.com.")
             continue
 
         st.niche = niche              # publish under the weekday's niche colour
