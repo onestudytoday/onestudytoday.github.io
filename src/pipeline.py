@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -169,7 +170,24 @@ def _is_account_error(e: BaseException) -> bool:
         return True
     if "credit balance" in msg:
         return True
+    # A request SHAPE the model refuses (forced tool_choice on Sonnet 5.5,
+    # prefill, sampling parameters) is the same for every paper.
+    if "not supported for this model" in msg or "does not support" in msg:
+        return True
     return False
+
+
+def _from_the_api(e: BaseException) -> bool:
+    """Did this error come back from the model API, rather than our checks?"""
+    return (getattr(e, "status_code", None) is not None
+            or "request_id" in str(e)
+            or bool(re.match(r"\s*[45]\d\d\b", str(e))))
+
+
+def _error_signature(e: BaseException) -> str:
+    """The error with its per-request noise removed, for spotting repeats."""
+    msg = re.sub(r"req_[A-Za-z0-9]+", "req_", str(e))
+    return f"{type(e).__name__}:{msg[:200]}"
 
 
 def run(niche: Optional[str] = None, days: Optional[int] = None, limit: int = 1,
@@ -205,6 +223,7 @@ def run(niche: Optional[str] = None, days: Optional[int] = None, limit: int = 1,
     led = load_ledger()
     made: List[Dict[str, Any]] = []
 
+    last_failure = ""
     for st in cands:
         rep = vet(st, source_niche, allow_preprints=s.allow_preprints,
                   recency_days=days)
@@ -234,7 +253,18 @@ def run(niche: Optional[str] = None, days: Optional[int] = None, limit: int = 1,
             # candidates a day each tried, each failed the same way, and the
             # job reported success. Raising makes the run go RED, which is
             # the one signal Actions puts in front of you.
-            if _is_account_error(e):
+            # And the backstop for whatever _is_account_error does not know
+            # yet: the SAME error on two papers in a row is not about the
+            # papers. The 15 Dec run hit a 400 nobody had listed and tried
+            # sixteen candidates before giving up.
+            #
+            # Only for errors that came back from the API. Our own checks can
+            # legitimately fail two papers with the same sentence ("slide 2
+            # body is 44 words"), and the third paper may well pass.
+            sig = _error_signature(e) if _from_the_api(e) else ""
+            repeated = bool(sig) and sig == last_failure
+            last_failure = sig
+            if _is_account_error(e) or repeated:
                 raise SystemExit(
                     "\nSTOPPED: the model API refused the request for a reason "
                     "that will fail every candidate, so no more were tried.\n"
