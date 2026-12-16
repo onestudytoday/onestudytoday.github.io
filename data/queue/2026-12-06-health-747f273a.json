@@ -1,0 +1,195 @@
+{
+  "id": "2026-12-06-health-747f273a",
+  "niche": "health",
+  "study": {
+    "key": "747f273aba7eae83",
+    "title": "Association between short-term versus long-term public holidays and maternal and neonatal outcomes: a retrospective cohort study",
+    "journal": "The journal of maternal-fetal & neonatal medicine : the official journal of the European Association of Perinatal Medicine, the Federation of Asia and Oceania Perinatal Societies, the International Society of Perinatal Obstetricians",
+    "pub_date": "2026-12-06",
+    "pub_date_display": "Dec 6, 2026",
+    "doi": "10.1080/14767058.2026.2766766",
+    "doi_display": "doi.org/10.1080/14767058.2026.2766766",
+    "url": "https://doi.org/10.1080/14767058.2026.2766766",
+    "is_preprint": false,
+    "server": "",
+    "n": null,
+    "authors": [
+      "Guan X",
+      "Zhou X",
+      "Lu X",
+      "Zhong W",
+      "Pu L",
+      "Su S."
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "J. Maternal-Fetal & Neonatal Medicine",
+    "headline": "Giving birth during a long holiday week **does not change your odds of complications**"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why this matters",
+      "title": "A long holiday break does not seem to change how safe your delivery is",
+      "body": "Hospitals run thinner staff during long breaks. People worry that means worse care if labor starts then.\n\nThis study checked that worry directly. It found no sign that holiday length goes together with worse outcomes for mothers or newborns.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "What they found",
+      "title": "None of the measured outcomes showed a real difference between short and long holidays",
+      "stat": {
+        "value": "1,934",
+        "label": "vaginal births studied, plus 665 c-sections"
+      },
+      "body": "Researchers compared short holidays, 3 to 5 days, against long ones, 7 or more. They tracked assisted delivery, hemorrhage, ICU admission, and newborn Apgar scores.\n\nEvery comparison came back statistically insignificant. Longer holidays were not linked to worse outcomes in this group of low-risk, full-term pregnancies.",
+      "basis": null
+    },
+    {
+      "eyebrow": "The setup",
+      "title": "Doctors used five years of hospital records from one Chinese hospital to run the comparison",
+      "body": "The team pulled records from a maternal and child health hospital in Shandong, China, covering 2017 through 2021. All 2,599 women had low-risk, term pregnancies.\n\nThey split the group into vaginal and cesarean deliveries, then compared short versus long holidays with statistical models.",
+      "basis": null
+    }
+  ],
+  "caveats": [
+    "This study found a pattern of no difference, but that is not proof nothing is going on. Something else could still explain outcomes either way.",
+    "Some odds ratios sound big, like 1.40 or 1.48, but none came with a baseline rate. A big ratio with no baseline can mean a tiny real-world difference.",
+    "The study looked at one hospital in China from 2017 to 2021. Results may not hold elsewhere.",
+    "Some outcomes were rare, so the numbers behind the odds ratios are small and less reliable."
+  ],
+  "cta": {
+    "headline": "Send this to a parent due over a holiday",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "Worried that a week-long holiday means fewer doctors and worse care during delivery. A study of 2,599 births found no sign holiday length changes the odds.",
+  "hashtag_set": "health",
+  "shape": "",
+  "vet": {
+    "key": "747f273aba7eae83",
+    "verdict": "HOLD",
+    "score": 39,
+    "flags": [
+      {
+        "code": "CORRELATIONAL",
+        "severity": "warn",
+        "message": "Design reads as observational (cohort (observational)); markers: cohort, association, retrospective",
+        "caveat": "This study found a pattern, not a cause. Something else could explain the link.",
+        "draft_rule": "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+      },
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'The journal of maternal-fetal & neonatal medicine : the official journal of the European Association of Perinatal Medicine, the Federation of Asia and Oceania Perinatal Societies, the International Society of Perinatal Obstetricians' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      },
+      {
+        "code": "RELATIVE_RISK_ONLY",
+        "severity": "warn",
+        "message": "Reports relative effects (odds ratio) with no absolute numbers.",
+        "caveat": "The paper reports a relative change. Without the baseline rate, a big-sounding percentage can be a very small real-world difference.",
+        "draft_rule": "A relative effect with no absolute baseline must never be stated as a bare percentage on the cover slide."
+      }
+    ],
+    "design": "cohort (observational)",
+    "sample_size": null,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": true,
+    "species": [],
+    "required_caveats": [
+      "This study found a pattern, not a cause. Something else could explain the link.",
+      "The paper reports a relative change. Without the baseline rate, a big-sounding percentage can be a very small real-world difference."
+    ],
+    "required_badges": [],
+    "draft_rules": [
+      "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'.",
+      "A relative effect with no absolute baseline must never be stated as a bare percentage on the cover slide."
+    ],
+    "notes": []
+  },
+  "qa": {
+    "format": "explainer",
+    "lint_errors": [
+      "slide2.body: 46 words, spec is 30-40",
+      "slide3.body: 44 words, spec is 30-40",
+      "caveat1: 25 words, spec is 10-24",
+      "caveat2: 30 words, spec is 10-24",
+      "GUARDRAIL the cover kicker says 'J. Maternal-Fetal & Neonatal Medicine', but this paper was published in 'The journal of maternal-fetal & neonatal medicine : the official journal of the European Association of Perinatal Medicine, the Federation of Asia and Oceania Perinatal Societies, the International Society of Perinatal Obstetricians'. The journal is the credibility claim on the cover and it has to be the real one",
+      "required caveat not represented: 'The paper reports a relative change. Without the baseline rate, a big-...'"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "1,934",
+          "found_in_abstract": true
+        },
+        {
+          "number": "665",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2,599",
+          "found_in_abstract": true
+        },
+        {
+          "number": "3 to 5 days",
+          "found_in_abstract": true
+        },
+        {
+          "number": "7 or more",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2017",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2021",
+          "found_in_abstract": true
+        },
+        {
+          "number": "1.40",
+          "found_in_abstract": true
+        },
+        {
+          "number": "1.48",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Objectives To investigate potential associations between short-term (3-5 consecutive days) versus long-term (7 or more consecutive days) public holidays and maternal and neonatal outcomes among women with relatively low-risk term pregnancies. Methods A retrospective cohort study was conducted to evaluate the association between short-term versus long-term public holidays and maternal and neonatal outcomes among women with relatively low-risk term pregnancies from 1 January 2017 to 31 December 2021 at Shandong Provincial Maternal and Child Health Care Hospital Affiliated to Qingdao University. All data were collected though hospital's electronic health record system. Multivariable logistic regression models were utilized to evaluate the association between short-term versus long-term public holidays and maternal and neonatal outcomes. Results A total of 2,599 women were included in the analysis, comprising 1,934 women in the vaginal delivery cohort and 665 women in the cesarean delivery cohort. Multivariable logistic regression analyzes revealed no statistically significant associations between holiday duration and the evaluated maternal or neonatal outcomes. Among the vaginal delivery cohort, adjusted odds ratios (aORs) indicated no significant associations with assisted vaginal delivery (aOR 1.40, 95% CI 0.85-2.29, p = 0.187), episiotomy (aOR 1.12; 95% CI 0.87-1.44, p = 0.362), third- or fourth-degree perineal lacerations (aOR 1.48, 95% CI 0.12-17.57, p = 0.756), postpartum hemorrhage (aOR 1.19, 95% CI 0.71-2.01, p = 0.504), ICU admission (aOR 0.18, 95% CI 0.01-2.78, p = 0.219), Apgar score p = 0.741), and NICU admission (aOR 0.92, 95% CI 0.51-1.67, p = 0.788). Similarly, among the cesarean delivery cohort, no significant associations were observed for conversion to cesarean delivery (aOR 1.05, 95% CI 0.63-1.73, p = 0.856), postpartum hemorrhage (aOR 0.94, 95% CI 0.13-6.89, p = 0.951), Apgar score p = 0.569), or NICU admission (aOR 0.56, 95% CI 0.19-1.67, p = 0.300). Conclusions No statistically significant differences in the evaluated maternal and neonatal outcomes were observed between short- and long-term public holidays. However, the selected population, low number of some adverse outcomes, and potential residual confounding should be considered when interpreting these findings.",
+    "source": "europepmc",
+    "ext_id": "MED:43144928",
+    "pub_types": [
+      "Journal Article"
+    ],
+    "publisher": "Informa UK Limited",
+    "license": "http://creativecommons.org/licenses/by/4.0/;https://doi.org/10.1080/policies-text-data-mining"
+  },
+  "source_niche": "health",
+  "cover_art": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Analysis_of_short-term_variations_in_beach_morphology_%28_and_concurrent_dynamic_processes_%29_for_summer_and_winter_periods%2C_1971-72%2C_Plum_Island%2C_Massachusetts_%281977%29_%2817981560858%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licence": "No restrictions",
+    "author": "Internet Archive Book Images",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Analysis of short-term variations in beach morphology ( and concurrent dynamic processes ) for summer and winter periods, 1971-72, Plum Island, Massachusetts (1977) (17981560858).jpg",
+    "query": "between short-term",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-06-health-747f273a/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'health'"
+  }
+}
