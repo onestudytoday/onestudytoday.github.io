@@ -1,0 +1,172 @@
+{
+  "id": "2026-12-09-psych-56daa559",
+  "niche": "psych",
+  "study": {
+    "key": "56daa559dd650bb7",
+    "title": "An Investigation Into the Association Between Asthma Management and Post-Traumatic Stress Symptoms and Depression in Children with Asthma who have Experienced an Earthquake",
+    "journal": "Journal of child & adolescent trauma",
+    "pub_date": "2026-12-09",
+    "pub_date_display": "Dec 9, 2026",
+    "doi": "10.1007/s40653-026-01028-5",
+    "doi_display": "doi.org/10.1007/s40653-026-01028-5",
+    "url": "https://doi.org/10.1007/s40653-026-01028-5",
+    "is_preprint": false,
+    "server": "",
+    "n": 263,
+    "authors": [
+      "\u00d6zarslan S",
+      "Tokmak G",
+      "Yayan EH."
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "Journal of Child & Adolescent Trauma",
+    "headline": "A child's **fear after a disaster** may be showing up in their lungs, not just their mind"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why this matters",
+      "title": "Asthma care after a disaster may need to treat the mind, not just the lungs",
+      "body": "Doctors treating kids with asthma usually check inhalers and pills. That misses half the picture for a child who just lived through an earthquake.\n\nThis study suggests stress and sadness are linked to how well a child's asthma stays controlled.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "What they found",
+      "title": "Higher stress and depression scores went together with worse asthma control in these children",
+      "body": "Researchers studied 263 kids with asthma, ages 7 to 17, in a Turkish province hit hard by the 2023 earthquakes. Stress and depression scores came in above average. Asthma control scores came in below average.\n\nSymptoms like wheezing and shortness of breath rose by more than 50% after the earthquakes. Rescue medication use went up too.",
+      "stat": {
+        "value": "50%+",
+        "label": "rise in asthma symptoms after the earthquake"
+      }
+    },
+    {
+      "eyebrow": "The setup",
+      "title": "Most of these children were living in damaged homes and breathing dirtier air",
+      "body": "About 82.5% of the children's homes had been damaged in the earthquake. 84% said air pollution in the region made their asthma worse.\n\nResearchers used several tools at once: a PTSD reaction index, a depression scale, and a standard asthma control test."
+    }
+  ],
+  "caveats": [
+    "This study found a pattern, not a cause. Something else could explain the link.",
+    "It only looked at one region in Turkey after the 2023 earthquakes, so results may not apply elsewhere.",
+    "Everything was measured at one point in time, so no one knows which came first, the stress or the worse asthma control.",
+    "All data came from scales and tests given once, with no follow up to see how things changed."
+  ],
+  "cta": {
+    "headline": "Send to someone who treats kids after disasters",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "After an earthquake, a child's panic and sadness went together with worse asthma control, not just worse nerves.",
+  "hashtag_set": "health",
+  "shape": "",
+  "vet": {
+    "key": "56daa559dd650bb7",
+    "verdict": "HOLD",
+    "score": 42,
+    "flags": [
+      {
+        "code": "CORRELATIONAL",
+        "severity": "warn",
+        "message": "Design reads as observational (cross-sectional (observational)); markers: cross-sectional, association, associated with",
+        "caveat": "This study found a pattern, not a cause. Something else could explain the link.",
+        "draft_rule": "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+      },
+      {
+        "code": "CAUSAL_LANGUAGE_IN_OBSERVATIONAL",
+        "severity": "warn",
+        "message": "The paper's own text uses causal verbs (triggered) despite an observational design. The authors are overreaching - do not repeat it.",
+        "caveat": null,
+        "draft_rule": null
+      },
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Journal of child & adolescent trauma' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      }
+    ],
+    "design": "cross-sectional (observational)",
+    "sample_size": 263,
+    "subjects": "human",
+    "journal_tier": null,
+    "causal_language_banned": true,
+    "species": [],
+    "required_caveats": [
+      "This study found a pattern, not a cause. Something else could explain the link."
+    ],
+    "required_badges": [],
+    "draft_rules": [
+      "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+    ],
+    "notes": []
+  },
+  "qa": {
+    "format": "explainer",
+    "lint_errors": [
+      "slide2.body: 56 words, spec is 30-40",
+      "slide3.body: 43 words, spec is 30-40"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "263",
+          "found_in_abstract": true
+        },
+        {
+          "number": "7 to 17",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2023",
+          "found_in_abstract": true
+        },
+        {
+          "number": "50%",
+          "found_in_abstract": true
+        },
+        {
+          "number": "82.5%",
+          "found_in_abstract": true
+        },
+        {
+          "number": "84%",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "This study examined the relationship between post-traumatic stress reactions and depression levels in children with asthma who had experienced earthquakes in Turkey, as well as how these factors affected their symptom management. The study was conducted using a descriptive, cross-sectional design. It included 263 children with asthma, aged 7-17, who lived in a Turkish province that was extensively damaged by the 2023 earthquakes and who continued to live in the affected region afterwards. Data were collected using the Demographic Information Form, The Child Posttraumatic Stress Disorder- Reaction Index, Children's Depression Scale and the Asthma Control Test. The study found that the participating children had an average age of 11.3 (\u00b1 2.9) years, that 60% of them were male, that they had been diagnosed with asthma an average of 4.6 (\u00b1 3.2) years prior, and that 56.7% of them were receiving oral and inhaled medication. It was determined that 82.5% of the children's homes had been damaged in the earthquake. Symptoms observed before the earthquake, such as wheezing, coughing, shortness of breath, sneezing and a runny nose, increased by more than 50% after the earthquake. 84% of the children reported that air pollution in the region following the earthquakes negatively affected their asthma symptoms. The use of rescue medication due to symptoms, asthma attacks triggered by physical activity and asthma-related sleep problems were found to have increased after the earthquakes. The children's scores on the The Child Posttraumatic Stress Disorder- Reaction Index and the Depression Scale were above average, while their scores on the Asthma Control Test were below average. There was evidence that children's stress and depression levels were significantly associated with asthma management and that increased stress and depression reduced asthma control. For this reason, healthcare professionals caring for these children should include post-traumatic stress reactions and depression in their psychological assessments and consider how these factors impact asthma management.",
+    "source": "europepmc",
+    "ext_id": "MED:43169057",
+    "pub_types": [
+      "Journal Article"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "license": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+  },
+  "source_niche": "psych",
+  "cover_art": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Disaster_in_Koiandi1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licence": "CC0",
+    "author": "Raighulbek",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Disaster in Koiandi1.jpg",
+    "query": "disaster",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-09-psych-56daa559/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'psych'"
+  }
+}

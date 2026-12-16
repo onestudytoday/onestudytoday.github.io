@@ -352,6 +352,13 @@
       "title": "Discordance between clinician- and patient-reported outcomes during radiotherapy for brain metastases: the prospective NeuroPRO study",
       "doi": "10.1016/j.ctro.2026.101283",
       "reason": "killed from issue"
+    },
+    "fb39fa8d7ea379dd": {
+      "title": "Evaluating the effect of physical work in the heat on cognitive performance of construction workers",
+      "doi": "10.1016/j.apergo.2026.104903",
+      "reasons": [
+        "PREDATORY_PUBLISHER"
+      ]
     }
   },
   "seen": {
@@ -964,6 +971,11 @@
       "doi": "10.1016/j.lana.2026.101720",
       "title": "Alcohol, cannabis use, and depression histories as markers of suicide attempts and medically serious suicide attempts: a longitudinal cohort study in Brazil",
       "at": "2026-12-15T16:35:30.950820"
+    },
+    "56daa559dd650bb7": {
+      "doi": "10.1007/s40653-026-01028-5",
+      "title": "An Investigation Into the Association Between Asthma Management and Post-Traumatic Stress Symptoms and Depression in Children with Asthma who have Experienced a",
+      "at": "2026-12-16T05:00:10.682742"
     }
   }
 }
