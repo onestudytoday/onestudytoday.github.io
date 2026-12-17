@@ -1,0 +1,166 @@
+{
+  "id": "2026-12-16-physics-1a79cc04",
+  "niche": "physics",
+  "study": {
+    "key": "1a79cc047e80f56f",
+    "title": "Close-in planets are more common around stars with Gaia DR4 giant planets",
+    "journal": "arXiv",
+    "pub_date": "2026-12-16",
+    "pub_date_display": "Dec 16, 2026",
+    "doi": "",
+    "doi_display": "http://arxiv.org/abs/2612.27197v1",
+    "url": "http://arxiv.org/abs/2612.27197v1",
+    "is_preprint": true,
+    "server": "arXiv",
+    "n": null,
+    "authors": [
+      "Kaiming Cui",
+      "David J. Armstrong",
+      "Andreas Hadjigeorghiou",
+      "Marina Lafarga"
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "arXiv preprint, not yet reviewed",
+    "headline": "A distant giant planet may flag **small planets hiding close to the same star**"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why this matters",
+      "title": "Finding one giant planet around a star could flag that smaller planets are hiding closer to it",
+      "body": "Nobody knew if an outer giant planet makes small inner ones more likely, less likely, or neither. This team reports it may make them more likely.\n\nThat matters for planet hunters. It could help decide which stars are worth pointing a telescope at next.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "What they found",
+      "title": "Stars with an outer giant planet are three times more likely to host a close-in small planet",
+      "body": "The team compared stars with giant planets found by Gaia to similar stars without one. Close-in planets showed up about 3.10 times as often around the giant-planet stars.\n\nFor smaller sub-Neptune-sized planets, the gap was even bigger, at 3.79 times as common.",
+      "stat": {
+        "value": "3.10x",
+        "label": "more close-in planets, giant-planet stars"
+      }
+    },
+    {
+      "eyebrow": "The setup",
+      "title": "The comparison rests on just 11 systems where both planet types turned up together",
+      "body": "Gaia's catalog spotted outer giants, mostly super-Jupiters orbiting 2 to 3 times farther out than Earth. TESS then checked those same stars for close-in planets.\n\nOnly 11 joint systems had both. The pattern held up under different checks, the team says.",
+      "stat": null
+    },
+    {
+      "eyebrow": "The mechanism",
+      "title": "The result favors a picture where inner and outer planets form together, not at each other's expense",
+      "body": "One old idea said a giant planet eats up material and starves planets closer in. This early paper points the other way.\n\nForming one kind of planet may go along with forming the other, not block it."
+    }
+  ],
+  "caveats": [
+    "This is a preprint. It has not been peer reviewed, so no independent expert has checked the work yet.",
+    "The main result comes from only 11 systems where both planet types were confirmed together.",
+    "Gaia's outer-planet catalog and TESS's inner-planet search each have their own blind spots and biases.",
+    "This describes a statistical pattern between planets, not a confirmed cause-and-effect link."
+  ],
+  "cta": {
+    "headline": "Send this to your planet-hunting friend",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "If your star already has a giant planet far out, it seems more likely to have a small world close in too.",
+  "hashtag_set": "physics",
+  "shape": "",
+  "vet": {
+    "key": "1a79cc047e80f56f",
+    "verdict": "HOLD",
+    "score": 42,
+    "flags": [
+      {
+        "code": "PREPRINT",
+        "severity": "warn",
+        "message": "Not peer reviewed (arXiv).",
+        "caveat": "This is a preprint. It has not been peer reviewed, so no independent expert has checked the work yet.",
+        "draft_rule": "This is a PREPRINT. The copy must not state findings as settled fact. Use hedged framing such as 'the team reports' or 'in this early paper'."
+      }
+    ],
+    "design": "unclear",
+    "sample_size": null,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [
+      "This is a preprint. It has not been peer reviewed, so no independent expert has checked the work yet."
+    ],
+    "required_badges": [
+      "PREPRINT"
+    ],
+    "draft_rules": [
+      "This is a PREPRINT. The copy must not state findings as settled fact. Use hedged framing such as 'the team reports' or 'in this early paper'."
+    ],
+    "notes": [
+      "Open access - readers can actually read the full paper."
+    ]
+  },
+  "qa": {
+    "format": "explainer",
+    "lint_errors": [
+      "slide1.body: 44 words, spec is 30-40",
+      "slide2.body: 44 words, spec is 30-40",
+      "slide3.body: 41 words, spec is 30-40"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "3 times / three times",
+          "found_in_abstract": true
+        },
+        {
+          "number": "3.10",
+          "found_in_abstract": true
+        },
+        {
+          "number": "3.79",
+          "found_in_abstract": true
+        },
+        {
+          "number": "11",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2 to 3",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Whether close-in planets are more common in systems with outer giant planets provides a test of how planetary systems form. We combine a uniform sample of close-in planet candidates (0.5-16 d, 2-20 $\\mathrm{R}_\\oplus$) detected in TESS with outer giant planets from the Gaia DR4 exoplanet candidate catalogue. These outer planets are selected using Gaia data alone and consist mostly of super-Jupiters at 2-3 au. We measure the enhancement factor, $f = P(\\mathrm{inner}\\mid\\mathrm{outer})/P(\\mathrm{inner})$, starting with Gaia's outer giants, and calibrate TESS's sensitivity using control samples matched to each Gaia host. Based on 11 joint systems, weighted by the reliabilities of both planets, close-in planets are $f = 3.10^{+1.18}_{-0.94}$ times as common around stars with a Gaia giant planet as around similar field stars, with $f>1$ at 99.7 per cent probability; for sub-Neptunes (2-4 $\\mathrm{R}_\\oplus$), we find $f = 3.79^{+1.75}_{-1.33}$. Combined with published TESS occurrence rates, this implies that $29^{+11}_{-9}$ per cent of stars with a Gaia giant planet host a close-in planet of 2-20 $\\mathrm{R}_\\oplus$. Our result is robust to different selection criteria, agrees with most previous findings. These results favour a picture in which the formation of inner and outer planets is mutually enhanced, rather than one in which outer giants suppress the formation of inner planets.",
+    "source": "arxiv",
+    "ext_id": "2612.27197v1",
+    "pub_types": [
+      "astro-ph.EP"
+    ],
+    "publisher": "arXiv",
+    "license": ""
+  },
+  "source_niche": "physics",
+  "cover_art": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Planetary_system_a_using_%22Planets%22_pic3.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licence": "Public domain",
+    "author": "Enfwm",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Planetary system a using \"Planets\" pic3.png",
+    "query": "Close-in planets",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-16-physics-1a79cc04/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'physics'"
+  }
+}
