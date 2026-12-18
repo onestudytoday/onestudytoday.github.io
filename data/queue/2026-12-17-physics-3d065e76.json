@@ -1,0 +1,174 @@
+{
+  "id": "2026-12-17-physics-3d065e76",
+  "niche": "wildcard",
+  "study": {
+    "key": "3d065e76ffeae022",
+    "title": "Investigating the Relationship Between Supernovae Types and Host Galaxy Morphology using Galaxy Zoo",
+    "journal": "arXiv",
+    "pub_date": "2026-12-17",
+    "pub_date_display": "Dec 17, 2026",
+    "doi": "",
+    "doi_display": "http://arxiv.org/abs/2612.29352v1",
+    "url": "http://arxiv.org/abs/2612.29352v1",
+    "is_preprint": true,
+    "server": "arXiv",
+    "n": null,
+    "authors": [
+      "Keir Maloney",
+      "Tobias G\u00e9ron",
+      "James K. Leung",
+      "Maria R. Drout",
+      "B. W. Holwerda",
+      "Karen Masters"
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "arXiv preprint, not yet reviewed",
+    "headline": "Where a star explodes **hints at the kind of star it used to be**"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why you should care",
+      "title": "The shape of a galaxy quietly tells you what kind of explosion is likely to happen inside it",
+      "body": "In this early paper, the team reports that supernovae are not scattered randomly. A galaxy's shape and recent star formation line up with the type of explosion found there.\n\nThat means a galaxy's look could work as a rough guide to its explosive past, useful for anyone studying how stars live and die.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "What the data says",
+      "title": "Core-collapse explosions cluster in star-forming disk galaxies, type Ia explosions do not care much",
+      "stat": {
+        "value": "7%",
+        "label": "of core-collapse SNe found in quiet galaxies"
+      },
+      "body": "Across 3,603 supernovae matched to home galaxies, core-collapse explosions showed up mostly in disk galaxies with spiral arms, small bulges, lower mass, and more star formation. Type Ia explosions spread evenly across smooth and disk galaxies instead."
+    },
+    {
+      "eyebrow": "The assumption",
+      "title": "You might guess galaxy shape is just a stand-in for mass and star formation, nothing more",
+      "body": "That is the obvious read. More star formation means more young massive stars, so more core-collapse explosions. Case seemingly closed.\n\nBut shape added information on its own, beyond mass and star formation. Bar strength and spiral winding barely mattered, under 3 sigma."
+    },
+    {
+      "eyebrow": "Why the difference",
+      "title": "Even the rare exceptions fit the pattern once you look closer at what the quiet galaxies looked like",
+      "body": "Most quiet galaxies hosting core-collapse explosions were still featured and optically red, called red spirals, not smooth ellipticals. Only 0.4% of core-collapse explosions showed up in true quiet elliptical galaxies."
+    }
+  ],
+  "caveats": [
+    "This is a preprint. It has not been peer reviewed, so no outside expert has checked the work yet.",
+    "The sample only covers galaxies closer than redshift 0.05, so it may not describe the distant universe.",
+    "Galaxy shapes come from volunteer sorting through Galaxy Zoo, which can carry some human judgment error."
+  ],
+  "cta": {
+    "headline": "Send this to the friend who loves red spiral galaxies",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "A galaxy's shape quietly flags what kind of star exploded inside it, long before anyone checks the star itself.",
+  "hashtag_set": "physics",
+  "shape": "",
+  "vet": {
+    "key": "3d065e76ffeae022",
+    "verdict": "HOLD",
+    "score": 42,
+    "flags": [
+      {
+        "code": "PREPRINT",
+        "severity": "warn",
+        "message": "Not peer reviewed (arXiv).",
+        "caveat": "This is a preprint. It has not been peer reviewed, so no independent expert has checked the work yet.",
+        "draft_rule": "This is a PREPRINT. The copy must not state findings as settled fact. Use hedged framing such as 'the team reports' or 'in this early paper'."
+      }
+    ],
+    "design": "unclear",
+    "sample_size": null,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [
+      "This is a preprint. It has not been peer reviewed, so no independent expert has checked the work yet."
+    ],
+    "required_badges": [
+      "PREPRINT"
+    ],
+    "draft_rules": [
+      "This is a PREPRINT. The copy must not state findings as settled fact. Use hedged framing such as 'the team reports' or 'in this early paper'."
+    ],
+    "notes": [
+      "Open access - readers can actually read the full paper."
+    ]
+  },
+  "qa": {
+    "format": "reversal",
+    "lint_errors": [
+      "slide1.body: 53 words, spec is 30-40",
+      "slide2.body: 1 paragraphs, need exactly 2",
+      "slide3.body: 42 words, spec is 30-40",
+      "slide4.body: 1 paragraphs, need exactly 2"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "3,603",
+          "found_in_abstract": true
+        },
+        {
+          "number": "7%",
+          "found_in_abstract": true
+        },
+        {
+          "number": "3 sigma",
+          "found_in_abstract": true
+        },
+        {
+          "number": "0.4%",
+          "found_in_abstract": true
+        },
+        {
+          "number": "0.05",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "We investigate links between host galaxy morphology and supernovae (SNe) type distributions using Galaxy Zoo DESI classifications and a large population of SNe listed on the Transient Name Server. We create a volume-limited sample of 3,603 SNe matched to their host galaxies (z < 0.05) and compare the prevalence of type Ia SNe and core-collapse SNe (CC SNe) across multiple morphological classifications and global host properties. We find that CC SNe preferentially occur in featured (disk-like) galaxies, whereas type Ia SNe are more evenly distributed between smooth and featured systems. Among featured galaxies, we note that CC SNe occur more frequently in galaxies with spiral arms and smaller central bulges compared to type Ia SNe. The host galaxies of CC SNe also exhibit lower stellar masses and higher star formation rates (SFRs) than type Ia hosts. By contrast, morphological properties such as bar strength and spiral winding show little effect (< $3\u03c3$) on relative SNe distributions. Additionally, we find that $7^{+1.0}_{-0.8}\\%$ of CC SNe appear in quiescent populations. However, we note that the majority of quiescent CC host galaxies are highly featured and optically red, consistent with being 'red spirals'. By contrast, only $0.4^{+0.4}_{-0.1}\\%$ of CC SNe appear in quiescent elliptical galaxies. These results reinforce the close connection between CC progenitors and recent star formation, while demonstrating that galaxy morphology independently constrains SNe distributions beyond stellar mass and SFR alone. Such connections provide additional insight into SNe progenitor environments and host galaxy evolution.",
+    "source": "arxiv",
+    "ext_id": "2612.29352v1",
+    "pub_types": [
+      "astro-ph.SR",
+      "astro-ph.GA"
+    ],
+    "publisher": "arXiv",
+    "license": ""
+  },
+  "source_niche": "physics",
+  "cover_art": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Challenger_explosion.jpg/1920px-Challenger_explosion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licence": "Public domain",
+    "author": "Kennedy Space Center",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Challenger explosion.jpg",
+    "query": "explode",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-17-physics-3d065e76/bg/cover.jpg"
+  },
+  "reel": {
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-17-physics-3d065e76/reel.mp4",
+    "duration": 22.4,
+    "bytes": 4520404
+  },
+  "reel_status": {
+    "built": true,
+    "duration": 22.4,
+    "bytes": 4520404
+  }
+}
