@@ -1,0 +1,161 @@
+{
+  "id": "2026-10-20-nature-27341eae",
+  "niche": "nature",
+  "study": {
+    "key": "27341eaef9800ac5",
+    "title": "Disgust acquisition, extinction, and reacquisition in eating disorders: Specificity and associations with symptom severity",
+    "journal": "Journal of behavior therapy and experimental psychiatry",
+    "pub_date": "2026-10-20",
+    "pub_date_display": "Oct 20, 2026",
+    "doi": "10.1016/j.jbtep.2026.102142",
+    "doi_display": "doi.org/10.1016/j.jbtep.2026.102142",
+    "url": "https://doi.org/10.1016/j.jbtep.2026.102142",
+    "is_preprint": false,
+    "server": "",
+    "n": 30,
+    "authors": [
+      "Jessup SC",
+      "Olatunji BO."
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "Journal of Behavior Therapy and Experimental Psychiatry",
+    "headline": "People with eating disorders feel disgust harder, but **that is not why they eat less**"
+  },
+  "slides": [
+    {
+      "eyebrow": "What it means for you",
+      "title": "Feeling more disgusted does not seem to be why people with eating disorders eat less",
+      "body": "People with eating disorders rated a video and a paired food as more disgusting than controls did, across every stage of the test.\n\nThat disgust was not linked to how much candy they avoided after. Something else drives the food avoidance.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "The result",
+      "title": "The eating disorder group took fewer pieces of candy after the test, even though disgust did not predict it",
+      "stat": {
+        "value": "30/30",
+        "label": "people with an eating disorder and controls"
+      },
+      "body": "Both groups learned to find one food more disgusting once it got paired with a vomiting video. That part of disgust learning looked the same in both groups.\n\nThe difference showed up elsewhere. The eating disorder group rated everything more disgusting, and took fewer candies."
+    },
+    {
+      "eyebrow": "How it works",
+      "title": "Researchers paired a neutral food with a disgusting video, then watched the disgust fade and return",
+      "body": "One food got linked to videos of people vomiting. Another stayed neutral. People rated both foods as the pairing built, faded, then rebuilt.\n\nAfterward, everyone got offered candy, as a real test of food avoidance."
+    },
+    {
+      "eyebrow": "What changes",
+      "title": "Disgust proneness and anxiety tracked with eating disorder symptoms, but only as a correlation",
+      "body": "People who rated the food and video as more disgusting also scored higher on disgust sensitivity, trait anxiety, body image concerns, and dieting attitudes.\n\nThese are links, not causes. The study cannot say which one is pushing the others."
+    }
+  ],
+  "caveats": [
+    "This study found a pattern, not a cause. Something else could explain the link.",
+    "Only 30 people with an eating disorder and 30 without took part. Worth repeating before anyone changes what they do.",
+    "Disgust toward the food and video did not line up with how much candy people avoided in the eating disorder group."
+  ],
+  "cta": {
+    "headline": "Send this to someone who blames disgust for undereating",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "Disgust runs hotter in eating disorders, but it is not what makes someone put the candy down. The real driver is still unclear.",
+  "hashtag_set": "psych",
+  "shape": "",
+  "vet": {
+    "key": "27341eaef9800ac5",
+    "verdict": "PASS",
+    "score": 48,
+    "flags": [
+      {
+        "code": "CORRELATIONAL",
+        "severity": "note",
+        "message": "Design reads as observational (unclear); markers: association",
+        "caveat": "This study found a pattern, not a cause. Something else could explain the link.",
+        "draft_rule": "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+      },
+      {
+        "code": "SMALL_SAMPLE",
+        "severity": "note",
+        "message": "30 participants - modest.",
+        "caveat": "Sample size was 30 \u2014 worth replicating before anyone changes what they do.",
+        "draft_rule": null
+      },
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Journal of behavior therapy and experimental psychiatry' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      }
+    ],
+    "design": "unclear",
+    "sample_size": 30,
+    "subjects": "human",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [
+      "This study found a pattern, not a cause. Something else could explain the link.",
+      "Sample size was 30 \u2014 worth replicating before anyone changes what they do."
+    ],
+    "required_badges": [],
+    "draft_rules": [
+      "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+    ],
+    "notes": []
+  },
+  "qa": {
+    "format": "stakes",
+    "lint_errors": [
+      "cover.kicker: 55 chars, max 44",
+      "slide1.body: 41 words, spec is 30-40",
+      "slide2.body: 45 words, spec is 30-40"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "30/30",
+          "found_in_abstract": true
+        },
+        {
+          "number": "30",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Although disgust is frequently endorsed by individuals with eating disorders (EDs), it's unclear if such individuals experience differences in disgust learning that may contribute to the underlying pathology of the disorder. Accordingly, the present examined differences in Pavlovian disgust conditioning between individuals with an ED (n = 30) compared to non-clinical controls (n = 30). Participants completed a conditioning procedure that consisted of one neutral food item (conditioned stimulus; CS+) paired with disgusting videos of individuals vomiting (unconditioned stimulus; US) and another neutral food item (CS-) that was not reinforced with disgusting videos. Following the conditioning procedure, all participants were offered candy to assess food avoidance. The results demonstrated that all participants rated the CS + as significantly more disgusting than the CS- during acquisition and reacquisition, but not during habituation or extinction. This pattern of disgust learning did not vary between those with EDs and controls. The ED group did report significantly higher disgust ratings to the US and CS across all study phases and took fewer pieces of candy after conditioning than controls. However, disgust ratings of the CS+ and US were unrelated to food avoidance in the ED group. Lastly, exploratory analyses in the full sample showed that disgust ratings of the CS+ during acquisition and the US were significantly correlated with disgust proneness, trait anxiety, and ED symptoms (i.e. body image concerns, dieting attitudes, weight fluctuations). The implications of these findings for better understanding the complex role of disgust in EDs are discussed.",
+    "source": "europepmc",
+    "ext_id": "MED:42945654",
+    "pub_types": [
+      "Journal Article"
+    ],
+    "publisher": "Elsevier BV",
+    "license": "http://creativecommons.org/licenses/by/4.0/;https://www.elsevier.com/legal/tdmrep-license;https://www.elsevier.com/tdm/userlicense/1.0/"
+  },
+  "source_niche": "nature",
+  "cover_art": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Photograph_of_Diwan_Mulraj%2C_by_John_McCosh%2C_ca.1848%E2%80%9349_%28detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licence": "Public domain",
+    "author": "John McCosh",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Photograph of Diwan Mulraj, by John McCosh, ca.1848\u201349 (detail).jpg",
+    "query": "Disgust acquisition",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-10-20-nature-27341eae/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'nature'"
+  }
+}
