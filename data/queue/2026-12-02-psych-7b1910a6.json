@@ -1,0 +1,157 @@
+{
+  "id": "2026-12-02-psych-7b1910a6",
+  "niche": "psych",
+  "study": {
+    "key": "7b1910a61160f89b",
+    "title": "Cue reactivity, craving and decision making in problematic pornography use under acute stress",
+    "journal": "Addictive behaviors reports",
+    "pub_date": "2026-12-02",
+    "pub_date_display": "Dec 2, 2026",
+    "doi": "10.1016/j.abrep.2026.100773",
+    "doi_display": "doi.org/10.1016/j.abrep.2026.100773",
+    "url": "https://doi.org/10.1016/j.abrep.2026.100773",
+    "is_preprint": false,
+    "server": "",
+    "n": 39,
+    "authors": [
+      "Mallon L",
+      "B\u00fcsche K",
+      "Antons S",
+      "Wolf OT",
+      "Brand M",
+      "Diers M."
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "Addictive Behaviors Reports, 2026",
+    "headline": "Stress didn't spike their urges, but it hit something quieter **and that may matter more**"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why you should care",
+      "title": "Acute stress did not make cravings worse, but it still hit people with problematic use harder",
+      "body": "If you think stress triggers a spiral into problematic porn use, this complicates that story. Stress did not spike craving or cloud decisions here.\n\nBut people with problematic use felt worse after stress. That mood gap might be the real target for help.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "What the data says",
+      "title": "Urges toward pornography cues were higher in the problematic use group, stress or not",
+      "body": "73 people took part. 34 had problematic use, 39 did not. Half got a real stress test, half got a fake one.\n\nThe problematic group showed stronger urges to cues. Craving rose after cues in everyone. Stress changed none of it.",
+      "stat": {
+        "value": "34/39",
+        "label": "problematic vs non-problematic use split"
+      }
+    },
+    {
+      "eyebrow": "The assumption",
+      "title": "Decision making was expected to suffer with worse symptoms, but the task scores did not budge",
+      "body": "A gambling task tested decision making under pressure. The idea: addictive patterns often bring worse choices under stress.\n\nThat link did not show up here. Symptom severity did not predict worse decisions, even with real stress confirmed by cortisol."
+    }
+  ],
+  "caveats": [
+    "This was a lab test with a gambling task, not real-world choices about pornography use.",
+    "73 people total means small groups, so one surprising result could shift with a bigger sample.",
+    "Negative affect after stress was self-reported, not measured by a biological marker."
+  ],
+  "cta": {
+    "headline": "Send this to someone who blames stress for every slip",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "Stress is supposed to be the trigger. This study found it barely moved cravings, but it quietly wrecked something else instead.",
+  "hashtag_set": "psych",
+  "shape": "",
+  "vet": {
+    "key": "7b1910a61160f89b",
+    "verdict": "PASS",
+    "score": 54,
+    "flags": [
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Addictive behaviors reports' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      }
+    ],
+    "design": "mechanistic / lab",
+    "sample_size": 39,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [],
+    "required_badges": [],
+    "draft_rules": [],
+    "notes": [
+      "Open access - readers can actually read the full paper."
+    ]
+  },
+  "qa": {
+    "format": "reversal",
+    "lint_errors": [
+      "slide1.body: 43 words, spec is 30-40",
+      "slide2.body: 41 words, spec is 30-40"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "2026",
+          "found_in_abstract": true
+        },
+        {
+          "number": "73",
+          "found_in_abstract": true
+        },
+        {
+          "number": "34",
+          "found_in_abstract": true
+        },
+        {
+          "number": "39",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [
+      {
+        "number": "73",
+        "found_in_abstract": false,
+        "checked_by": "code"
+      }
+    ],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Background and aims Cue reactivity and craving have been identified as key mechanisms underlying the development and maintenance of problematic pornography use (PPU) with impaired behavioral control contributing to altered decision-making processes. However, the interplay among these factors and suggested exacerbating effects of acute stress remain poorly understood. Methods Overall, 39 individuals with non-problematic and 34 with problematic (2+ PPU symptoms) use completed either stress induction (Trier Social Stress Test; TSST) or a control condition (Placebo-TSST), followed by a cue-reactivity paradigm, craving assessment, and decision-making task (modified Iowa Gambling Task). Measures of acute stress included salivary cortisol and alpha-amylase, as well as the Positive and Negative Affect Scale. Results Acute stress responses indicated successful stress-induction in the stress condition. Significantly higher urge ratings toward pornography-related cues were observed in the problematic use group, whereas craving increased following pornographic cue exposure irrespective of group. No evidence for decision-making deficits with higher symptom severity was found. Problematic users exhibited higher negative affect and lower valence ratings following acute stress induction, whereas acute stress showed no measurable effect on pornography-related cue reactivity, craving, or decision making. Conclusion Results on cue reactivity, but not decision making, are consistent with mechanisms described in other addictive behaviors. Furthermore, higher negative affect following acute stress suggests increased subjective stress susceptibility in individuals with PPU. However, evidence for acute stress affecting cue reactivity, craving, or decision making, was not revealed. These findings highlight the complexity of stress-related processes in PPU and underscore the importance of effective stress-regulation strategies.",
+    "source": "europepmc",
+    "ext_id": "MED:43214487",
+    "pub_types": [
+      "research-article",
+      "Journal Article"
+    ],
+    "publisher": "Elsevier BV",
+    "license": "http://creativecommons.org/licenses/by/4.0/;https://www.elsevier.com/legal/tdmrep-license;https://www.elsevier.com/tdm/userlicense/1.0/"
+  },
+  "source_niche": "psych",
+  "cover_art": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/An_Example_of_the_FDA_Decision_Making_Process_%28FDA_118%29_%288205558579%29.jpg/1920px-An_Example_of_the_FDA_Decision_Making_Process_%28FDA_118%29_%288205558579%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licence": "Public domain",
+    "author": "The U.S. Food and Drug Administration",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:An Example of the FDA Decision Making Process (FDA 118) (8205558579).jpg",
+    "query": "decision making",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-02-psych-7b1910a6/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'psych'"
+  }
+}
