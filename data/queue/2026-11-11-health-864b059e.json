@@ -1,0 +1,212 @@
+{
+  "id": "2026-11-11-health-864b059e",
+  "niche": "health",
+  "study": {
+    "key": "864b059e3839f288",
+    "title": "Trevogrumab (anti-GDF8) with or without garetosmab (anti-activin A) for prevention of muscle loss during semaglutide-induced weight reduction in people with obesity (COURAGE): a two-part, phase 2, double-blind, placebo-controlled, randomised trial",
+    "journal": "Lancet (London, England)",
+    "pub_date": "2026-11-11",
+    "pub_date_display": "Nov 11, 2026",
+    "doi": "10.1016/s0140-6736(26)01953-7",
+    "doi_display": "doi.org/10.1016/s0140-6736(26)01953-7",
+    "url": "https://doi.org/10.1016/s0140-6736(26)01953-7",
+    "is_preprint": false,
+    "server": "",
+    "n": 605,
+    "authors": [
+      "Mosenzon O",
+      "Rosenstock J",
+      "Raya JG",
+      "Grimsby JS",
+      "Calle RA",
+      "Cannon K"
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "The Lancet, 975-person trial",
+    "headline": "Losing weight on a GLP-1 drug may not have to mean **losing muscle along with the fat**"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why you should care",
+      "title": "An antibody paired with semaglutide cut muscle loss while people still lost fat and weight",
+      "body": "People on semaglutide alone lost a lot of lean mass. That is muscle and other tissue that is not fat.\n\nAn antibody called trevogrumab preserved several points of that lean mass over 26 weeks. The paper calls this proof of concept for protecting muscle during fast weight loss.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "What the data says",
+      "title": "Semaglutide plus placebo dropped lean mass by 6.6 percent in 26 weeks, trevogrumab clawed much of it back",
+      "body": "In the placebo group, lean mass fell 6.6 percent by week 26. Trevogrumab 400 mg improved that by 2.7 points. A second antibody, garetosmab, pushed it to 4.5 points.\n\nFat loss stayed strong in most groups too.",
+      "stat": {
+        "value": "-6.6%",
+        "label": "lean mass lost with semaglutide alone"
+      }
+    },
+    {
+      "eyebrow": "The assumption",
+      "title": "The usual story is that losing weight fast always costs you a chunk of muscle too",
+      "body": "GDF8 and activin A are proteins that normally hold muscle growth in check. Blocking them let muscle hang on better, even while semaglutide drove the fat loss.\n\nThe strongest combo came with a cost. More serious side effects. Far more people quit the trial.",
+      "basis": null
+    },
+    {
+      "eyebrow": "Why the difference",
+      "title": "Adding the second antibody worked better on paper but was harder on the body in practice",
+      "body": "The combination group had serious side effects in 9 percent of people. 32 percent stopped treatment. Muscle spasms hit 41 percent there, versus 5 to 8 percent elsewhere.\n\nTrevogrumab alone looked safer, with side effects similar to placebo."
+    }
+  ],
+  "caveats": [
+    "Regeneron, the company that makes both antibodies, funded this trial. Worth keeping in mind as you read the results.",
+    "Two people died during the study, both in the highest-dose combination group, though no cause was confirmed.",
+    "This is a phase 2 trial, a middle step, not final proof the combination works long term.",
+    "Whether preserved muscle actually means better strength or health was not tested here."
+  ],
+  "cta": {
+    "headline": "Send this to someone starting semaglutide this year",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "The muscle loss that comes with fast weight loss on GLP-1 drugs might not be unavoidable after all.",
+  "hashtag_set": "health",
+  "shape": "",
+  "vet": {
+    "key": "864b059e3839f288",
+    "verdict": "HOLD",
+    "score": 62,
+    "flags": [
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Lancet (London, England)' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      },
+      {
+        "code": "INDUSTRY_FUNDING",
+        "severity": "warn",
+        "message": "Funder list contains commercial entities: pharma, pharmaceutical",
+        "caveat": "This study was funded in part by industry, which is worth knowing when you read the result.",
+        "draft_rule": null
+      }
+    ],
+    "design": "randomised trial",
+    "sample_size": 605,
+    "subjects": "human",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [
+      "This study was funded in part by industry, which is worth knowing when you read the result."
+    ],
+    "required_badges": [],
+    "draft_rules": [],
+    "notes": []
+  },
+  "qa": {
+    "format": "reversal",
+    "lint_errors": [
+      "slide1.body: 48 words, spec is 30-40",
+      "slide3.body: 44 words, spec is 30-40",
+      "GUARDRAIL the cover kicker says 'The Lancet, 975-person trial', but this paper was published in 'Lancet (London, England)'. The journal is the credibility claim on the cover and it has to be the real one"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "975",
+          "found_in_abstract": true
+        },
+        {
+          "number": "6.6 percent",
+          "found_in_abstract": true
+        },
+        {
+          "number": "26 weeks",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2.7 points",
+          "found_in_abstract": true
+        },
+        {
+          "number": "4.5 points",
+          "found_in_abstract": true
+        },
+        {
+          "number": "9 percent",
+          "found_in_abstract": true
+        },
+        {
+          "number": "32 percent",
+          "found_in_abstract": true
+        },
+        {
+          "number": "41 percent",
+          "found_in_abstract": true
+        },
+        {
+          "number": "5 to 8 percent",
+          "found_in_abstract": true
+        },
+        {
+          "number": "two",
+          "found_in_abstract": true
+        },
+        {
+          "number": "400 mg",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [
+      {
+        "number": "6.6",
+        "found_in_abstract": false,
+        "checked_by": "code"
+      },
+      {
+        "number": "2.7",
+        "found_in_abstract": false,
+        "checked_by": "code"
+      },
+      {
+        "number": "4.5",
+        "found_in_abstract": false,
+        "checked_by": "code"
+      }
+    ],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Background Rapid weight loss, as induced by GLP-1 receptor agonists, is accompanied by pronounced muscle loss. GDF8 (myostatin) and activin A (ActA), acting via ActRIIA/B receptors, are negative regulators of muscle mass. The aim of this study was to evaluate the effect of antibodies blocking GDF8 (trevogrumab) and ActA (garetosmab) on semaglutide-induced weight and muscle loss. Methods COURAGE is a two-part, phase 2, double-blind, placebo-controlled, randomised trial. This multicentre (60 sites), US-based trial enrolled participants aged 18-80 years with obesity (BMI \u226530 kg/m 2 ). In part A, participants were treated for 26 weeks with semaglutide (titrated to 2\u00b74 mg subcutaneously weekly) in addition to a randomly assigned (1:1:1:1) concomitant treatment: placebo, trevogrumab 200 mg, trevogrumab 400 mg, or trevogrumab 400 mg and garetosmab 10 mg/kg. Trevogrumab was administered subcutaneously weekly and garetosmab was administered intravenously every 4 weeks. Part A also included a subsequent semaglutide withdrawal period, at which point participants (randomly assigned at baseline 1:1 within each group) received either trevogrumab 400 mg or placebo for an additional 26 weeks. In part B, participants were treated with semaglutide for 52 weeks and randomly assigned (1:2:2) to concomitant treatment with placebo, trevogrumab 25 mg, or trevogrumab 75 mg. Groups were stratified according to sex, BMI ( 2 vs \u226535 kg/m 2 ), and participation in an exploratory MRI substudy assessing thigh muscle volume. Study participants, the principal investigators, and study site personnel were masked to all randomisation assignments throughout the study. Primary endpoints were percent change in lean mass, fat mass, and bodyweight from baseline to week 26 (part A) or week 52 (part B). Efficacy and safety analyses were done in all randomly assigned participants who received at least one dose of a study drug (efficacy, as randomly assigned; safety, as treated). COURAGE is registered with ClinicalTrials.gov, NCT06299098, and is currently active, not recruiting. Findings 975 participants were enrolled between June 21, 2024, and April 14, 2025. Mean age was 49\u00b70 years (SD 13\u00b72) and mean BMI was 36\u00b77 kg/m 2 (SD 5\u00b70); 627 (64%) of 975 participants were female and 348 (36%) were male. In part A (n=605, of whom n=599 received at least one dose of study drug), a substantial decrease in lean mass was observed in the semaglutide plus placebo group at week 26 (-6\u00b76% [95% CI -7\u00b74 to -5\u00b77]); the estimated treatment difference (ETD) versus semaglutide plus placebo was +3\u00b71% (95% CI 1\u00b79 to 4\u00b73) with semaglutide plus trevogrumab 200 mg, +2\u00b77% (1\u00b75 to 4\u00b70) with semaglutide plus trevogrumab 400 mg, and +4\u00b75% (3\u00b71 to 5\u00b79) with semaglutide plus trevogrumab 400 mg plus garetosmab 10 mg/kg. In part B (n=376), lean mass percent change from baseline to week 52 for semaglutide plus placebo was -7\u00b73% (-8\u00b78 to -5\u00b78); the ETD versus semaglutide plus placebo was +1\u00b75% (-0\u00b73 to 3\u00b73) for semaglutide plus trevogrumab 25 mg, and +3\u00b71% (1\u00b73 to 4\u00b79) for semaglutide plus trevogrumab 75 mg. Change from baseline in fat mass in part A was -15\u00b76% (-17\u00b74 to -13\u00b79) in the semaglutide plus placebo group; the ETD was significant in the semaglutide plus trevogrumab 400 mg group (-3\u00b74% [-5\u00b79 to -0\u00b79]) and the semaglutide plus trevogrumab 400 mg plus garetosmab 10 mg/kg group (-11\u00b77% [-14\u00b74 to -9\u00b70]) in part A. No other groups in part A nor any in part B had significantly different changes in fat mass compared with semaglutide plus placebo. Percent change in bodyweight in part A was -10\u00b76 (-11\u00b76 to -9\u00b77) in the semaglutide plus placebo group; the ETD was significant for the semaglutide plus trevogrumab 400 mg plus garetosmab 10 mg/kg group (-2\u00b77 [-4\u00b71 to -1\u00b72]). No other groups in part A nor any in part B had significantly different changes in bodyweight compared with semaglutide plus placebo. Semaglutide plus trevogrumab (25 mg, 75 mg, 200 mg, or 400 mg) was generally well tolerated with a safety profile similar to semaglutide plus placebo; however, semaglutide plus trevogrumab 400 mg plus garetosmab 10 mg/kg had a high incidence of serious adverse events (14 [9%] of 149) and treatment discontinuations (48 [32%] of 149). Gastrointestinal adverse events were the most commonly reported, and they occurred with similar incidence across treatment groups. Muscle spasms occurred more frequently in the semaglutide plus trevogrumab 400 mg plus garetosmab 10 mg/kg group (61 [41%] of 149) compared with the semaglutide plus trevogrumab 200 mg or 400 mg groups (23 [8%] of 299) and semaglutide plus placebo groups (seven [5%] of 151). Most adverse events were mild to moderate in severity. Two deaths occurred during the study, both in the semaglutide plus trevogrumab 400 mg plus garetosmab 10 mg/kg group; a causal association between treatment and these events was not identified. Interpretation This study establishes proof of concept for GDF8 inhibition by trevogrumab alone as a generally well tolerated strategy to preserve lean mass during GLP-1 receptor agonist-induced weight loss. Although the addition of ActA inhibition by garetosmab further improved body composition and weight loss, the combination did not have favourable safety and tolerability. Further study is required to understand whether improved body composition during weight loss might preserve physical function and overall metabolic health. Funding Regeneron Pharmaceuticals, Inc.",
+    "source": "europepmc",
+    "ext_id": "MED:43014326",
+    "pub_types": [
+      "Clinical Trial, Phase II",
+      "Multicenter Study",
+      "Randomized Controlled Trial",
+      "Journal Article"
+    ],
+    "publisher": "Elsevier BV",
+    "license": "https://doi.org/10.15223/policy-004;https://doi.org/10.15223/policy-012;https://doi.org/10.15223/policy-017;https://doi.org/10.15223/policy-029;https://doi.org/10.15223/policy-037;https://www.elsevier.com/legal/tdmrep-license;https://www.elsevier.com/tdm/userlicense/1.0/"
+  },
+  "source_niche": "health",
+  "cover_art": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Gusseisernes_Kilogramm-Gewichtsst%C3%BCck.jpg/1920px-Gusseisernes_Kilogramm-Gewichtsst%C3%BCck.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licence": "CC0",
+    "author": "Rhetos",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Gusseisernes Kilogramm-Gewichtsst\u00fcck.jpg",
+    "query": "weight",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-11-11-health-864b059e/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'health'"
+  }
+}
