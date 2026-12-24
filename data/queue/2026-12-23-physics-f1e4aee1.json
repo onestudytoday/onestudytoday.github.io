@@ -1,0 +1,187 @@
+{
+  "id": "2026-12-23-physics-f1e4aee1",
+  "niche": "physics",
+  "study": {
+    "key": "f1e4aee1144ce04a",
+    "title": "The catalogue of clusters, associations, and tidal streams. I. An initial catalogue of clusters in Gaia DR4",
+    "journal": "arXiv",
+    "pub_date": "2026-12-23",
+    "pub_date_display": "Dec 23, 2026",
+    "doi": "",
+    "doi_display": "http://arxiv.org/abs/2612.39517v1",
+    "url": "http://arxiv.org/abs/2612.39517v1",
+    "is_preprint": true,
+    "server": "arXiv",
+    "n": null,
+    "authors": [
+      "Emily L. Hunt",
+      "Alena Rottensteiner",
+      "Cameren Swiggum",
+      "Anna Beer",
+      "Lilly A. Kormann",
+      "Laxman Kanagaratnam"
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "arXiv preprint, not yet reviewed",
+    "headline": "A new star map could let anyone trace how our galaxy and its neighbors **may have taken shape**"
+  },
+  "slides": [
+    {
+      "eyebrow": "What it could mean",
+      "title": "A public, uniform map of star clusters could become a shared tool for tracing galaxy structure",
+      "body": "In this early paper, the team built one consistent catalogue instead of many patchwork ones, so astronomers can compare clusters on equal footing.\n\nIf this holds up, it could speed up work on galaxy structure and star physics that used to lean on scattered lists.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "Results",
+      "title": "The search turned up 12,495 clusters and streams, including thousands never catalogued before",
+      "stat": {
+        "value": "12,495",
+        "label": "clusters and streams found in total"
+      },
+      "body": "The team reports 167 known globular clusters recovered with full member lists, plus 3,705 candidate new open clusters, 1,060 of them marked high quality.\n\nThe search also reached past the Milky Way, picking up 356 clusters in the Magellanic Clouds and clusters linked to 25 nearby dwarf galaxies."
+    },
+    {
+      "eyebrow": "What they did",
+      "title": "A new sorting method scanned a billion stars from Gaia DR4 and filtered out noise",
+      "body": "The team used a new clustering algorithm built to reject false signals, plus a parallax scaling trick that helped it spot farther clusters.\n\nAll membership lists and basic cluster details are now public, the first entry in a planned ongoing catalogue series."
+    }
+  ],
+  "caveats": [
+    "This is a preprint. No outside expert has checked the work yet, so treat it as early.",
+    "This catalogue finds groups of stars that sit close together. It does not show why those stars ended up grouped that way.",
+    "These counts come from one sorting method. Something else, like a different algorithm, could turn up different numbers from the same data."
+  ],
+  "cta": {
+    "headline": "Send this to your star-cluster skeptic friend",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "A team sorted a billion stars and mapped thousands of hidden star clusters, stretching from our galaxy's edge into neighboring galaxies.",
+  "hashtag_set": "physics",
+  "shape": "",
+  "vet": {
+    "key": "f1e4aee1144ce04a",
+    "verdict": "HOLD",
+    "score": 36,
+    "flags": [
+      {
+        "code": "PREPRINT",
+        "severity": "warn",
+        "message": "Not peer reviewed (arXiv).",
+        "caveat": "This is a preprint. It has not been peer reviewed, so no independent expert has checked the work yet.",
+        "draft_rule": "This is a PREPRINT. The copy must not state findings as settled fact. Use hedged framing such as 'the team reports' or 'in this early paper'."
+      },
+      {
+        "code": "CORRELATIONAL",
+        "severity": "note",
+        "message": "Design reads as observational (unclear); markers: association, associated with",
+        "caveat": "This study found a pattern, not a cause. Something else could explain the link.",
+        "draft_rule": "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+      },
+      {
+        "code": "HYPE_LANGUAGE",
+        "severity": "note",
+        "message": "Paper text contains hype words: proves",
+        "caveat": null,
+        "draft_rule": "Do not reuse the paper's promotional wording."
+      }
+    ],
+    "design": "unclear",
+    "sample_size": null,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [
+      "This is a preprint. It has not been peer reviewed, so no independent expert has checked the work yet.",
+      "This study found a pattern, not a cause. Something else could explain the link."
+    ],
+    "required_badges": [
+      "PREPRINT"
+    ],
+    "draft_rules": [
+      "This is a PREPRINT. The copy must not state findings as settled fact. Use hedged framing such as 'the team reports' or 'in this early paper'.",
+      "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'.",
+      "Do not reuse the paper's promotional wording."
+    ],
+    "notes": [
+      "Open access - readers can actually read the full paper."
+    ]
+  },
+  "qa": {
+    "format": "procedural",
+    "lint_errors": [
+      "slide1.body: 45 words, spec is 30-40",
+      "slide2.body: 50 words, spec is 30-40",
+      "slide3.body: 42 words, spec is 30-40",
+      "required caveat not represented: 'This study found a pattern, not a cause. Something else could explain ...'"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "12,495",
+          "found_in_abstract": true
+        },
+        {
+          "number": "167",
+          "found_in_abstract": true
+        },
+        {
+          "number": "3,705",
+          "found_in_abstract": true
+        },
+        {
+          "number": "1,060",
+          "found_in_abstract": true
+        },
+        {
+          "number": "356",
+          "found_in_abstract": true
+        },
+        {
+          "number": "25",
+          "found_in_abstract": true
+        },
+        {
+          "number": "a billion",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Star clusters, stellar streams, and associations are a cornerstone of stellar and galactic astrophysics. From tracing galaxy structure to calibrating stellar physics, accurate cluster catalogues are essential to underpin a multitude of core science. In this work, we present a catalogue of 12495 star clusters and streams created from Gaia DR4. We introduce and apply a novel clustering algorithm with significantly improved noise rejection statistics to a billion stars, including applying a new parallax scaling technique that dramatically improves our detection of distant clusters. Within the local kpc, our catalogue contains a wealth of associations, open clusters, and disk streams. At greater distances, we recover 167 Milky Way globular clusters with membership lists down to G=20, and discover 3705 candidate new open clusters, 1060 of which are in our recommended high-quality sample. Combined with the astrometric precision of Gaia DR4, our catalogue is particularly well-suited to tracing Galactic structure. Further out across the void, and despite our original target only being the Milky Way, we recover 356 clusters in the LMC and SMC, 74 of which are likely globular clusters. We recover seven globular clusters associated with the Sagittarius dwarf, 25 Local Group dwarf galaxies, and 21 galaxies in Gaia data. All membership lists and basic cluster parameters are public and ready for use by the community. Our catalogue presents a new, homogeneous, Gaia-era view of the stellar populations not just in the Milky Way, but across the Local Group. This paper is the first in a planned Catalogue of Clusters, Associations, and Tidal Streams (CCATS) paper series that will utilise upcoming datasets to expand and solidify the local cluster, stream, and association populations.",
+    "source": "arxiv",
+    "ext_id": "2612.39517v1",
+    "pub_types": [
+      "astro-ph.GA"
+    ],
+    "publisher": "arXiv",
+    "license": ""
+  },
+  "source_niche": "physics",
+  "cover_art": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Emily_Dickinson_Friend_And_Neighbor_%28IA_emilydickinsonfr0000macg_w5c2%29_%28cover_image%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licence": "Public domain",
+    "author": "Little, Brown, And Company (publisher)",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Emily Dickinson Friend And Neighbor (IA emilydickinsonfr0000macg w5c2) (cover image).png",
+    "query": "neighbor",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-23-physics-f1e4aee1/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'physics'"
+  }
+}
