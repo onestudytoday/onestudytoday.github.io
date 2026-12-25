@@ -1,0 +1,184 @@
+{
+  "id": "2026-12-04-psych-1fabbb93",
+  "niche": "wildcard",
+  "study": {
+    "key": "1fabbb9386c427ab",
+    "title": "The effect of stress on cue reactivity, craving and decision making in gaming disorder",
+    "journal": "Addictive behaviors reports",
+    "pub_date": "2026-12-04",
+    "pub_date_display": "Dec 4, 2026",
+    "doi": "10.1016/j.abrep.2026.100774",
+    "doi_display": "doi.org/10.1016/j.abrep.2026.100774",
+    "url": "https://doi.org/10.1016/j.abrep.2026.100774",
+    "is_preprint": false,
+    "server": "",
+    "n": 50,
+    "authors": [
+      "Mallon L",
+      "B\u00fcsche K",
+      "Antons S",
+      "Wolf OT",
+      "Brand M",
+      "Diers M."
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "Addictive Behaviors Reports, lab study",
+    "headline": "Stress does not make gamers crave the game more, it just **makes them crave, period**"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why this matters",
+      "basis": "stated",
+      "title": "Stress is linked to more wanting to game, even with no gaming cues around at all",
+      "body": "People with pathological gaming did not react harder to gaming cues when stressed. Their general craving went up anyway, and so did craving in the other two groups.\n\nThat points to stress itself as worth watching, not just the sight of a game or console.",
+      "stat": null
+    },
+    {
+      "eyebrow": "What they found",
+      "title": "110 men went through a stress test, then faced gaming cues and a gambling task",
+      "body": "Stress raised cortisol and tension in all three groups equally. Urge ratings to gaming images stayed higher in the pathological group no matter the stress condition.\n\nCraving with no gaming cues present was higher in that group overall, and higher under stress across all groups.",
+      "stat": {
+        "value": "18/110",
+        "label": "men classed with pathological gaming"
+      }
+    },
+    {
+      "eyebrow": "The setup",
+      "title": "Each man did a real stress test or a fake version, then rated urges and played a card game",
+      "body": "The Trier Social Stress Test is a public-speaking and math task that spikes stress hormones. Afterward, people saw gaming and neutral images and rated their craving.\n\nThen they played a modified Iowa Gambling Task, a risk-based card game. Performance improved over time but did not differ by group or stress.",
+      "stat": null
+    }
+  ],
+  "caveats": [
+    "This study found a pattern, not a cause. Something else could explain the link.",
+    "Sample size was 50 in the risky group and 18 in the pathological group, worth replicating before anyone changes what they do.",
+    "All participants were men aged 18 to 50, so results may not hold for other groups.",
+    "Gaming cues were images in a lab, not real play, so reactions outside the lab could differ."
+  ],
+  "cta": {
+    "headline": "Send this to someone who blames games on boredom",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "Gamers with pathological play didn't crave the game more under stress. They just craved more, full stop.",
+  "hashtag_set": "psych",
+  "shape": "",
+  "vet": {
+    "key": "1fabbb9386c427ab",
+    "verdict": "PASS",
+    "score": 52,
+    "flags": [
+      {
+        "code": "CORRELATIONAL",
+        "severity": "note",
+        "message": "Design reads as observational (mechanistic / lab); markers: linked to",
+        "caveat": "This study found a pattern, not a cause. Something else could explain the link.",
+        "draft_rule": "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+      },
+      {
+        "code": "SMALL_SAMPLE",
+        "severity": "note",
+        "message": "50 participants - modest.",
+        "caveat": "Sample size was 50 \u2014 worth replicating before anyone changes what they do.",
+        "draft_rule": null
+      },
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Addictive behaviors reports' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      }
+    ],
+    "design": "mechanistic / lab",
+    "sample_size": 50,
+    "subjects": "human",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [
+      "This study found a pattern, not a cause. Something else could explain the link.",
+      "Sample size was 50 \u2014 worth replicating before anyone changes what they do."
+    ],
+    "required_badges": [],
+    "draft_rules": [
+      "This study is OBSERVATIONAL. Causal verbs are banned in every slide: no 'causes', 'leads to', 'prevents', 'boosts', 'makes'. Use 'is linked to', 'goes together with', 'people who X also Y'."
+    ],
+    "notes": [
+      "Open access - readers can actually read the full paper."
+    ]
+  },
+  "qa": {
+    "format": "explainer",
+    "lint_errors": [
+      "slide1.body: 45 words, spec is 30-40",
+      "slide2.body: 45 words, spec is 30-40",
+      "slide3.body: 50 words, spec is 30-40"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "110",
+          "found_in_abstract": true
+        },
+        {
+          "number": "50",
+          "found_in_abstract": true
+        },
+        {
+          "number": "42",
+          "found_in_abstract": true
+        },
+        {
+          "number": "18",
+          "found_in_abstract": true
+        },
+        {
+          "number": "18-50",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Background and aims Models explaining gaming disorder such as the Interaction of Person-Affect-Cognition-Execution model (I-PACE) consider cue reactivity, craving, and decision-making deficits core concepts involved in its development and maintenance. Acute stress has been theorized as an amplifying factor for these mechanisms, but empirical evidence is limited. Methods We examined 110 male participants (18-50 years), classified into non-problematic ( n = 50), risky ( n = 42), or pathological gaming groups ( n = 18). Participants underwent a stress induction (Trier Social Stress Test, TSST) or a placebo-TSST, followed by a cue-reactivity paradigm with craving assessment using gaming and control cues and a modified Iowa Gambling Task (IGT). Stress responses were assessed via salivary cortisol, alpha-amylase, and the Positive and Negative Affect Scale (PANAS). Results Stress induction elicited robust biological and subjective responses that did not differ across groups but were significantly higher compared to the placebo condition. Cue reactivity, particularly urge ratings, was significantly higher in the pathological group compared to the non-problematic and risky group. However, there was no effect of stress. Cue-independent craving was elevated in the pathological group and higher under stress compared to placebo across all groups. Performance improved across IGT blocks, but no significant gaming group or stress effects were found. Conclusion Acute stress did not affect cue reactivity or decision making but was linked to heightened cue-independent craving. These findings indicate stress-induced craving in gaming disorder. Future research should employ more naturalistic cues, diverse samples, and neural measures to clarify mechanisms of stress-craving interactions.",
+    "source": "europepmc",
+    "ext_id": "MED:43214492",
+    "pub_types": [
+      "research-article",
+      "Journal Article"
+    ],
+    "publisher": "Elsevier BV",
+    "license": "http://creativecommons.org/licenses/by/4.0/;https://www.elsevier.com/legal/tdmrep-license;https://www.elsevier.com/tdm/userlicense/1.0/"
+  },
+  "source_niche": "psych",
+  "cover_art": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Frances_%28Appleton%29_Longfellow_to_Emmeline_%28Austin%29_Wadsworth%2C_16_September_1841_%28805b096f-cab4-4026-95bd-57b3a2f2310f%29.jpg/1920px-Frances_%28Appleton%29_Longfellow_to_Emmeline_%28Austin%29_Wadsworth%2C_16_September_1841_%28805b096f-cab4-4026-95bd-57b3a2f2310f%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licence": "Public domain",
+    "author": "Fanny (Appleton) Longfellow (1817-1861)",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Frances (Appleton) Longfellow to Emmeline (Austin) Wadsworth, 16 September 1841 (805b096f-cab4-4026-95bd-57b3a2f2310f).jpg",
+    "query": "craving decision",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-04-psych-1fabbb93/bg/cover.jpg"
+  },
+  "reel": {
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-04-psych-1fabbb93/reel.mp4",
+    "duration": 19.2,
+    "bytes": 4908627
+  },
+  "reel_status": {
+    "built": true,
+    "duration": 19.2,
+    "bytes": 4908627
+  }
+}
