@@ -1,0 +1,157 @@
+{
+  "id": "2026-10-30-nature-6ddb9842",
+  "niche": "nature",
+  "study": {
+    "key": "6ddb98421b27be9c",
+    "title": "Extreme weather enhances Arcobacter butzleri internalization in lettuce: implications for fresh produce safety",
+    "journal": "Food microbiology",
+    "pub_date": "2026-10-30",
+    "pub_date_display": "Oct 30, 2026",
+    "doi": "10.1016/j.fm.2026.105352",
+    "doi_display": "doi.org/10.1016/j.fm.2026.105352",
+    "url": "https://doi.org/10.1016/j.fm.2026.105352",
+    "is_preprint": false,
+    "server": "",
+    "n": null,
+    "authors": [
+      "Lee S",
+      "Yang J",
+      "Park S",
+      "Lee J."
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "Food Microbiology, lab-tested lettuce",
+    "headline": "Extreme weather can push bacteria **deep inside lettuce leaves, past where washing can reach**"
+  },
+  "slides": [
+    {
+      "eyebrow": "Why you should care",
+      "title": "Washing produce only cleans the surface, and extreme weather seems to open a path underneath",
+      "body": "Rinsing lettuce assumes the bacteria sit on the leaf, not inside it. This study found that drought and heavy rain changed that, letting a known foodborne pathogen get past the surface entirely.\n\nIf that holds up outside the lab, current decontamination methods may miss a growing share of the risk as weather swings get more extreme.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "What the data says",
+      "title": "Heavy rain combined with high contamination produced the highest leaf levels in the entire experiment",
+      "body": "Iceberg leaves hit 43,350 CFU per 100 grams, romaine 40,298. Leaf tissue was consistently dirtier than root tissue across every condition and both lettuce types tested.\n\nDrought told a similar story. At medium and high contamination it significantly raised how much bacteria got inside the leaves of both cultivars.",
+      "stat": {
+        "value": "43,350",
+        "label": "CFU per 100g in iceberg leaf tissue"
+      }
+    },
+    {
+      "eyebrow": "The assumption",
+      "title": "You might expect drought to trap bacteria near the roots instead of spreading it",
+      "body": "Romaine roots under drought at medium exposure reached 1768 CFU per 100 grams, versus 133 under normal watering. Both numbers are small in absolute terms, but the jump between them was the sharpest the study recorded.\n\nSo the direction of weather stress mattered less than expected. Both drought and flooding opened the plant up, just in different tissues.",
+      "basis": "stated"
+    }
+  ],
+  "caveats": [
+    "A 13-fold jump in roots sounds big, but it is relative. The real counts went from 133 to 1768 per 100 grams, both quite small.",
+    "The tests were run in controlled conditions with set contamination levels, not on an actual working farm.",
+    "The study measured bacteria getting inside the plant, not how often that actually makes someone sick."
+  ],
+  "cta": {
+    "headline": "Send this to whoever thinks a good rinse fixes everything",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "A rinse under the tap assumes bacteria stay on the surface. Extreme weather may be changing where lettuce actually hides them.",
+  "hashtag_set": "health",
+  "shape": "",
+  "vet": {
+    "key": "6ddb98421b27be9c",
+    "verdict": "HOLD",
+    "score": 45,
+    "flags": [
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Food microbiology' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      },
+      {
+        "code": "RELATIVE_RISK_ONLY",
+        "severity": "warn",
+        "message": "Reports relative effects (fold increase) with no absolute numbers.",
+        "caveat": "The paper reports a relative change. Without the baseline rate, a big-sounding percentage can be a very small real-world difference.",
+        "draft_rule": "A relative effect with no absolute baseline must never be stated as a bare percentage on the cover slide."
+      }
+    ],
+    "design": "unclear",
+    "sample_size": null,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [
+      "The paper reports a relative change. Without the baseline rate, a big-sounding percentage can be a very small real-world difference."
+    ],
+    "required_badges": [],
+    "draft_rules": [
+      "A relative effect with no absolute baseline must never be stated as a bare percentage on the cover slide."
+    ],
+    "notes": []
+  },
+  "qa": {
+    "format": "reversal",
+    "lint_errors": [
+      "slide1.body: 56 words, spec is 30-40",
+      "slide2.body: 51 words, spec is 30-40",
+      "slide3.body: 58 words, spec is 30-40",
+      "caveat1: 25 words, spec is 10-24",
+      "STYLE cta names nothing from the study - it would fit any post on the account, which is what makes it read as filler"
+    ],
+    "style_flags": [
+      "cta names nothing from the study - it would fit any post on the account, which is what makes it read as filler"
+    ],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "43,350",
+          "found_in_abstract": true
+        },
+        {
+          "number": "40,298",
+          "found_in_abstract": true
+        },
+        {
+          "number": "1768",
+          "found_in_abstract": true
+        },
+        {
+          "number": "133",
+          "found_in_abstract": true
+        },
+        {
+          "number": "13-fold",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Although Arcobacter butzleri is increasingly detected in fresh produce, its internalization under climate-driven abiotic stress remains uncharacterized. We assessed A. butzleri internalization in iceberg and romaine lettuce under three irrigation regimes (optimal, drought, heavy rain) and three contamination levels (low, medium, high), quantified as log CFU/g of fresh produce. Leaf tissue consistently showed higher contamination than root across all conditions and cultivars. Heavy rain combined with high contamination produced the highest leaf levels recorded across all conditions: 43,350 \u00b1 22,422 (iceberg) and 40,298 \u00b1 28,283 (romaine) CFU/100 g of fresh produce. Drought significantly increased leaf internalization in both cultivars at medium and high contamination. Most strikingly, romaine root internalization under drought at the medium level reached 1768 \u00b1 632 CFU/100 g, an \u223c13-fold increase over optimal irrigation (133 \u00b1 27 CFU/100 g). These findings indicate that extreme weather amplifies A. butzleri internalization in lettuce, posing an underappreciated food safety risk beyond the reach of current surface decontamination methods.",
+    "source": "europepmc",
+    "ext_id": "MED:43149097",
+    "pub_types": [
+      "Journal Article"
+    ],
+    "publisher": "Elsevier BV",
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/;https://www.elsevier.com/legal/tdmrep-license;https://www.elsevier.com/tdm/userlicense/1.0/"
+  },
+  "source_niche": "nature",
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'nature'"
+  }
+}
