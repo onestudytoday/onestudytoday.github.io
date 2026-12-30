@@ -1,0 +1,140 @@
+{
+  "id": "2026-12-29-health-5968be7e",
+  "niche": "health",
+  "study": {
+    "key": "5968be7e2dcb1259",
+    "title": "Digital health communication: a critical discourse analysis of private digital healthcare providers' communication on obesity and weight-loss medication",
+    "journal": "Scandinavian journal of primary health care",
+    "pub_date": "2026-12-29",
+    "pub_date_display": "Dec 29, 2026",
+    "doi": "10.1080/02813432.2026.2780629",
+    "doi_display": "doi.org/10.1080/02813432.2026.2780629",
+    "url": "https://doi.org/10.1080/02813432.2026.2780629",
+    "is_preprint": false,
+    "server": "",
+    "n": null,
+    "authors": [
+      "Eriksson J",
+      "Klint R",
+      "Bjerkeli P",
+      "Maivorsdotter N."
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "Scandinavian Journal of Primary Health Care",
+    "headline": "The weight-loss clinic selling you discretion and community might be **marketing first, medicine second**."
+  },
+  "slides": [
+    {
+      "eyebrow": "Why you should care",
+      "title": "If you have looked up weight-loss drugs online, this is likely the pitch you saw",
+      "body": "Private digital clinics in Sweden sell obesity drugs with messages about privacy, community, and ease. That framing can make a serious medical choice feel like a lifestyle purchase.\n\nThe paper says this blurs the line between honest health information and advertising, which matters if you are deciding whether to start a prescription.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "What the data says",
+      "title": "Researchers studied how two Swedish digital clinics talk about obesity and anti-obesity drugs online",
+      "body": "Using a method for finding hidden meaning in text, they found four recurring themes. Community and support. Information in a gray zone. Distance as a selling point. Messaging split by gender.\n\nAcross both clinics, medical treatment was often framed as a solution without saying so outright.",
+      "stat": {
+        "value": "4",
+        "label": "discourse patterns found across both providers"
+      }
+    },
+    {
+      "eyebrow": "The assumption",
+      "title": "You might expect medical websites to treat obesity as the chronic disease doctors say it is",
+      "body": "Instead, the analysis found the opposite. Obesity's chronic nature was downplayed, while the drugs were sold as a fix wrapped in autonomy and discretion.\n\nThat gap, between how doctors define obesity and how clinics market its treatment, is the whole finding."
+    }
+  ],
+  "caveats": [
+    "This is a text analysis of marketing material, not a trial testing the drugs themselves.",
+    "Only two Swedish providers were studied, so this may not describe clinics elsewhere.",
+    "The paper doesn't claim these drugs are unsafe, only that their marketing can mislead."
+  ],
+  "cta": {
+    "headline": "Send this to someone eyeing an online prescription",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "That weight-loss clinic ad promising privacy and community might be selling you a vibe before it sells you medical facts.",
+  "hashtag_set": "health",
+  "shape": "",
+  "vet": {
+    "key": "5968be7e2dcb1259",
+    "verdict": "PASS",
+    "score": 50,
+    "flags": [
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Scandinavian journal of primary health care' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      }
+    ],
+    "design": "unclear",
+    "sample_size": null,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [],
+    "required_badges": [],
+    "draft_rules": [],
+    "notes": []
+  },
+  "qa": {
+    "format": "reversal",
+    "lint_errors": [
+      "slide1.body: 52 words, spec is 30-40",
+      "slide2.body: 46 words, spec is 30-40",
+      "slide3.body: 41 words, spec is 30-40"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "4",
+          "found_in_abstract": true
+        },
+        {
+          "number": "two",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Obesity is a chronic, high-risk condition. Treatment may include surgery or medication if lifestyle changes are insufficient. New medical treatments are effective; however, they have potential side effects and high costs. Although digital healthcare providers increase access to treatment, they also pose risks, such as incorrect prescriptions or promises of quick solutions. This study aimed to examine the discourses surrounding weight loss and weight-loss medications in the online health communication of Swedish private digital healthcare providers. A qualitative critical discourse analysis was conducted using Fairclough's three-dimensional model. Publicly available communication on digital information platforms were purposively sampled from two Swedish private digital healthcare providers offering obesity treatment. Nutbeam's health literacy model and Palumbo's framework on patient empowerment were used to interpret and contextualize the findings. The analysis identified four discourses Community and Support, Health Communication in the Gray Zone, Digital Distance as a Selling Point, and Gender Differences in Health Communication. The communication featured accessible and varied messaging using gender-specific strategies. Medical treatment for obesity was often implicitly framed as a solution, emphasizing autonomy, discretion and communities. Private digital healthcare providers frame obesity and anti-obesity medications (AOMs) primarily through a commercial lens, with limited emphasis on obesity as a chronic disease and blurred boundaries between health information and marketing. While AOMs constitute an important advancement in obesity management and can provide substantial clinical benefits when appropriately prescribed, their increasing availability underscores the need for transparent, ethically grounded communication that supports informed decision-making and patient empowerment.",
+    "source": "europepmc",
+    "ext_id": "MED:43254037",
+    "pub_types": [
+      "IM",
+      "Journal Article"
+    ],
+    "publisher": "Informa UK Limited",
+    "license": "http://creativecommons.org/licenses/by/4.0/;https://doi.org/10.1080/policies-text-data-mining"
+  },
+  "source_niche": "health",
+  "cover_art": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/46-aspetti_di_vita_quotidiana%2C_discrezione%2CTaccuino_Sanitati.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "licence": "Public domain",
+    "author": "unknown master",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:46-aspetti di vita quotidiana, discrezione,Taccuino Sanitati.jpg",
+    "query": "discretion",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-29-health-5968be7e/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'health'"
+  }
+}
