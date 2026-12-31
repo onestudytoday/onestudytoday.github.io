@@ -1,0 +1,149 @@
+{
+  "id": "2026-12-30-physics-da560537",
+  "niche": "physics",
+  "study": {
+    "key": "da560537ae74f2e5",
+    "title": "Testing False Positive Biosignature Scenarios with the Habitable Worlds Observatory",
+    "journal": "ASP Conference Series, Vol. 542 (2026), pp. 357-364",
+    "pub_date": "2026-12-30",
+    "pub_date_display": "Dec 30, 2026",
+    "doi": "",
+    "doi_display": "http://arxiv.org/abs/2612.48967v1",
+    "url": "http://arxiv.org/abs/2612.48967v1",
+    "is_preprint": false,
+    "server": "",
+    "n": null,
+    "authors": [
+      "Edward W. Schwieterman",
+      "Joshua Krissansen-Totton",
+      "Jacob Lustig-Yaeger",
+      "Sukrit Ranjan",
+      "Natalie Hinkel",
+      "Eric Mamajek"
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "ASP Conference Series, Vol. 542",
+    "headline": "Finding oxygen on a planet might **not mean life is there**, so astronomers want a control group first"
+  },
+  "slides": [
+    {
+      "eyebrow": "What it could mean",
+      "title": "A future telescope plan could stop false alarms before anyone claims they found alien life",
+      "body": "If astronomers find oxygen on a planet too hot or too dry for life, that shows oxygen can build up without biology.\n\nThat gives real meaning to an oxygen signal on a planet that could actually be habitable.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "Results",
+      "title": "One wavelength range stands out as key for catching oxygen on planets that cannot host life",
+      "stat": {
+        "value": "0.25-0.4",
+        "label": "microns of near-UV light needed"
+      },
+      "body": "The team points to near-UV light, between 0.25 and 0.40 microns, as the sweet spot for spotting ozone on scorched Venus-like planets.\n\nShorter wavelengths let the telescope see planets closer to their star, meaning more worlds it can check."
+    },
+    {
+      "eyebrow": "What they did",
+      "title": "The team mapped out a plan to search known non-habitable planets for oxygen or ozone",
+      "body": "They propose scanning planets in the scorching Venus Zone, plus other planets confirmed dry by a lack of water vapor, using the Habitable Worlds Observatory.\n\nFinding oxygen there, or not, tells scientists how often non-living processes make oxygen alone."
+    }
+  ],
+  "caveats": [
+    "This is a conference proposal about observatory strategy, not a telescope result yet.",
+    "The Habitable Worlds Observatory has not launched, so no planets have been checked yet.",
+    "Whether abiotic oxygen is common or rare on these worlds is still unknown either way."
+  ],
+  "cta": {
+    "headline": "Send to your friend who thinks oxygen means aliens",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "Oxygen in another planet's air sounds like proof of life, but a planned telescope strategy wants to rule out the other ways it can show up first.",
+  "hashtag_set": "physics",
+  "shape": "",
+  "vet": {
+    "key": "da560537ae74f2e5",
+    "verdict": "PASS",
+    "score": 54,
+    "flags": [
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'ASP Conference Series, Vol. 542 (2026), pp. 357-364' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      }
+    ],
+    "design": "unclear",
+    "sample_size": null,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [],
+    "required_badges": [],
+    "draft_rules": [],
+    "notes": [
+      "Open access - readers can actually read the full paper."
+    ]
+  },
+  "qa": {
+    "format": "procedural",
+    "lint_errors": [
+      "slide2.body: 41 words, spec is 30-40",
+      "slide2.stat.value too long: '0.25-0.4'",
+      "GUARDRAIL the cover kicker says 'ASP Conference Series, Vol. 542', but this paper was published in 'ASP Conference Series, Vol. 542 (2026), pp. 357-364'. The journal is the credibility claim on the cover and it has to be the real one"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "0.25-0.40 microns",
+          "found_in_abstract": true
+        },
+        {
+          "number": "542",
+          "found_in_abstract": false
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [
+      {
+        "number": "542",
+        "found_in_abstract": false
+      }
+    ],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "The search for life is one of the primary science cases for the Habitable Worlds Observatory. Important potential biosignatures include molecular oxygen (O$_2$) and its photochemical proxy ozone (O$_3$), which could signify the presence of a global biosphere powered by oxygenic photosynthesis, as is the case for Earth. However, some proposed planetary processes---such as a runaway greenhouse coupled with massive hydrogen escape---could lead to the abiotic accumulation of substantial free O$_2$. It is unknown how common these processes are. We propose collecting a valuable control sample for interpreting oxygen-based biosignatures on temperate and potentially habitable planets by searching for O$_2$ and/or O$_3$ on non-habitable planets. These non-habitable planets will include those that receive too much radiation (i.e., located in the \"Venus Zone\") and those for which habitable conditions can be excluded through spectral characterization, such as a lack of water vapor. We identify near-UV sensitivity (0.25-0.40 $\u03bc$m) as a key capability for detecting O$_3$ on hypothetical O$_2$-enriched Venus Zone planets, where shorter wavelengths confer advantages for inner-working-angle (IWA) and thus implied yield. If we find abiotic O$_2$ is uncommon on non-habitable planets, we can be more confident in our interpretation of O$_2$ as a biosignature on habitable worlds. On the other hand, the detection of substantial O$_2$ and/or O$_3$ on non-habitable planets would validate some predictions for planetary atmospheric evolution and demand stricter contextual standards of evidence for potential biosignatures that may be detected in the main HWO sample of candidate ExoEarths.",
+    "source": "arxiv",
+    "ext_id": "2612.48967v1",
+    "pub_types": [
+      "astro-ph.IM",
+      "astro-ph.EP"
+    ],
+    "publisher": "arXiv",
+    "license": ""
+  },
+  "source_niche": "physics",
+  "cover_art": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Carl_Spitzweg_-_The_Astronomer_%28Stargazer%29_-_c._1860.jpg/1920px-Carl_Spitzweg_-_The_Astronomer_%28Stargazer%29_-_c._1860.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licence": "Public domain",
+    "author": "Carl Spitzweg",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Carl Spitzweg - The Astronomer (Stargazer) - c. 1860.jpg",
+    "query": "astronomer",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-30-physics-da560537/bg/cover.jpg"
+  },
+  "reel_status": {
+    "built": false,
+    "reason": "REEL_NICHES=['wildcard'] does not include this post's niche 'physics'"
+  }
+}
