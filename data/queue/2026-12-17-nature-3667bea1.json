@@ -1,0 +1,167 @@
+{
+  "id": "2026-12-17-nature-3667bea1",
+  "niche": "wildcard",
+  "study": {
+    "key": "3667bea1ca6837a5",
+    "title": "Quantifying compound-specific contributions of dissolved tire-derived chemicals to acute marine toxicity",
+    "journal": "Water research",
+    "pub_date": "2026-12-17",
+    "pub_date_display": "Dec 17, 2026",
+    "doi": "10.1016/j.watres.2026.127563",
+    "doi_display": "doi.org/10.1016/j.watres.2026.127563",
+    "url": "https://doi.org/10.1016/j.watres.2026.127563",
+    "is_preprint": false,
+    "server": "",
+    "n": null,
+    "authors": [
+      "Onduka T",
+      "Ohara S",
+      "Fujimura T",
+      "Hirashima S",
+      "Kono K",
+      "Takeda K"
+    ],
+    "traction": null
+  },
+  "cover": {
+    "kicker": "Water Research, compound-level testing",
+    "headline": "Tire dust leaching into the ocean carries a few **specific chemicals doing most of the damage**"
+  },
+  "slides": [
+    {
+      "eyebrow": "What it means for you",
+      "title": "Tire wear washes into rivers and coasts, and now we know which of its chemicals matter most",
+      "body": "Every tire sheds dust as it rolls. That dust leaches chemicals into water, and this study traces the harm back to specific ones.\n\nThat means monitoring can target the worst offenders, instead of treating the whole mixture as one unknown threat.",
+      "basis": "stated"
+    },
+    {
+      "eyebrow": "The result",
+      "title": "A copepod was up to six times more sensitive to tire leachate than a marine microalga",
+      "body": "Ground-up tire tread caused the most harm in both test species. The copepod was about 2 to 6 times more sensitive than the microalga.\n\nTwo chemicals, NPPQ and 4HDPA, were the biggest predicted cause of copepod toxicity, ahead of every other compound tested.",
+      "stat": {
+        "value": "2-6x",
+        "label": "more sensitive copepods vs algae"
+      }
+    },
+    {
+      "eyebrow": "How it works",
+      "title": "Researchers matched known chemical doses to measured concentrations to see what explained the damage",
+      "body": "They tested five tire chemicals, including DPG, DCHA, and benzothiazole, against toxic doses measured in the leachate.\n\nFor algae, known chemicals explained over 100 percent of harm, hinting some became less available once mixed. For copepods, they explained only 48 to 77 percent."
+    }
+  ],
+  "caveats": [
+    "This was lab testing on algae and copepods, not a measure of real-world ocean conditions.",
+    "Only two tire brands and one ground tread sample were tested, so results may not generalize.",
+    "Some of the toxicity in copepods came from chemicals the study could not identify."
+  ],
+  "cta": {
+    "headline": "Send to someone who blames only plastic for ocean harm",
+    "sub": "One real study, every weekday. The full paper is linked in bio."
+  },
+  "caption": "Tire dust is not just rubber. It leaches specific chemicals into water, and a few of them do most of the harm to marine life.",
+  "hashtag_set": "nature",
+  "shape": "",
+  "vet": {
+    "key": "3667bea1ca6837a5",
+    "verdict": "PASS",
+    "score": 50,
+    "flags": [
+      {
+        "code": "UNLISTED_JOURNAL",
+        "severity": "note",
+        "message": "'Water research' is not on the niche whitelist - not disqualifying, just unverified by us.",
+        "caveat": null,
+        "draft_rule": null
+      }
+    ],
+    "design": "unclear",
+    "sample_size": null,
+    "subjects": "unclear",
+    "journal_tier": null,
+    "causal_language_banned": false,
+    "species": [],
+    "required_caveats": [],
+    "required_badges": [],
+    "draft_rules": [],
+    "notes": []
+  },
+  "qa": {
+    "format": "stakes",
+    "lint_errors": [
+      "slide1.body: 41 words, spec is 30-40",
+      "slide2.body: 43 words, spec is 30-40",
+      "slide3.body: 43 words, spec is 30-40"
+    ],
+    "style_flags": [],
+    "repair_rounds": 2,
+    "audit": {
+      "supported": true,
+      "unsupported_claims": [],
+      "numbers_check": [
+        {
+          "number": "2-6-fold",
+          "found_in_abstract": true
+        },
+        {
+          "number": "2 to 6",
+          "found_in_abstract": true
+        },
+        {
+          "number": "100 percent",
+          "found_in_abstract": true
+        },
+        {
+          "number": "48 to 77",
+          "found_in_abstract": true
+        },
+        {
+          "number": "five",
+          "found_in_abstract": true
+        },
+        {
+          "number": "72-h",
+          "found_in_abstract": true
+        },
+        {
+          "number": "24-h",
+          "found_in_abstract": true
+        }
+      ]
+    },
+    "blocking_claims": [],
+    "unverified_numbers": [],
+    "publishable": false
+  },
+  "status": "needs_review",
+  "source": {
+    "abstract": "Tire and road wear particles (TRWPs) release complex mixtures of water-soluble additives and transformation products; however, quantitative links between their chemical composition and marine toxicity remain limited. We evaluated leachates from two passenger car tires (Tire A, Tire B) and cryo-milled tire tread (CMTT) using acute toxicity assays with the marine microalga Dunaliella primolecta (72-h growth inhibition) and copepod Tigriopus japonicus (24-h immobilization). Targeted screening (LC-MS/MS) detected tire-derived organic compounds, including 1,3-diphenylguanidine (DPG), N-phenyl-p-benzoquinone imine (NPPQ), 4-hydroxydiphenylamine (4HDPA), dicyclohexylamine (DCHA), and benzothiazole (BT). Whole-leachate toxicity was highest for CMTT in both species, with T. japonicus being approximately 2-6-fold more sensitive than D. primolecta. By integrating single-compound 50% effective concentration (EC 50 ) values with measured concentrations, toxic unit (TU) and contribution rate (CR) analyses identified NPPQ+4HDPA, DPG, and DCHA as predicted contributors under concentration addition; NPPQ+4HDPA was the largest contributor to predicted copepod toxicity. Explained toxicity fractions (ETF) exceeded 100% for algae (Tire B, CMTT), suggesting reduced bioavailability in whole leachates; it was 48%-77% for copepods, suggesting that uncharacterized toxicants may contribute to residual toxicity. Considering currently available occurrence data, the identified chemicals represent priorities for future environmental monitoring and exposure assessment. Our findings provide compound-level evidence linking specific dissolved constituents to marine toxicity and demonstrate the utility of TU, CR, and ETF frameworks for deconvoluting mixture effects, highlighting the need to couple high-resolution analytical techniques with mixture modeling and catchment-to-coast management to refine ecological risk assessments of tire-derived contaminants.",
+    "source": "europepmc",
+    "ext_id": "MED:43216563",
+    "pub_types": [
+      "Journal Article"
+    ],
+    "publisher": "Elsevier BV",
+    "license": "https://doi.org/10.15223/policy-004;https://doi.org/10.15223/policy-012;https://doi.org/10.15223/policy-017;https://doi.org/10.15223/policy-029;https://doi.org/10.15223/policy-037;https://www.elsevier.com/legal/tdmrep-license;https://www.elsevier.com/tdm/userlicense/1.0/"
+  },
+  "source_niche": "nature",
+  "cover_art": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Chemical_pyrotechnics.jpg/1920px-Chemical_pyrotechnics.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "licence": "CC0",
+    "author": "Philsacor",
+    "needs_credit": false,
+    "source": "Wikimedia Commons",
+    "page": "File:Chemical pyrotechnics.jpg",
+    "query": "chemical",
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-17-nature-3667bea1/bg/cover.jpg"
+  },
+  "reel": {
+    "path": "/home/runner/work/onestudytoday.github.io/onestudytoday.github.io/docs/img/2026-12-17-nature-3667bea1/reel.mp4",
+    "duration": 19.2,
+    "bytes": 4517087
+  },
+  "reel_status": {
+    "built": true,
+    "duration": 19.2,
+    "bytes": 4517087
+  }
+}
